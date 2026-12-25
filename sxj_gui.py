@@ -10,6 +10,8 @@
 界面只监听 127.0.0.1，不会暴露到局域网；核心请求逻辑复用 sxj_brush.py。
 """
 import argparse
+import base64
+import hmac
 import json
 import os
 import shutil
@@ -26,13 +28,17 @@ from urllib.parse import urlparse, parse_qs
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 IS_FROZEN = bool(getattr(sys, 'frozen', False))
+# 数据目录优先级：SXJ_DATA_DIR（Docker/容器推荐挂载卷）> exe 同级目录 > 脚本目录
+_ENV_DATA_DIR = (os.environ.get('SXJ_DATA_DIR') or '').strip()
 if IS_FROZEN:
     # PyInstaller onefile：代码/静态资源在临时解包目录 _MEIPASS，登录态与日志放在 exe 同级目录持久保存
-    APP_HOME = os.path.dirname(os.path.abspath(sys.executable))
+    APP_HOME = _ENV_DATA_DIR or os.path.dirname(os.path.abspath(sys.executable))
     RESOURCE_DIR = getattr(sys, '_MEIPASS', APP_HOME)
 else:
-    APP_HOME = HERE
+    APP_HOME = _ENV_DATA_DIR or HERE
     RESOURCE_DIR = HERE
+if _ENV_DATA_DIR:
+    os.makedirs(APP_HOME, exist_ok=True)
 sys.path.insert(0, HERE)
 import sxj_brush as core  # noqa: E402
 
@@ -45,6 +51,15 @@ HTML_FILE = os.path.join(RESOURCE_DIR, 'webui.html')
 APP_NAME = '安全培训学习控制台'
 APP_VERSION = '1.1.1'
 _CONSOLE_LOG = None
+
+# 可选访问保护：容器/公网部署时设置 SXJ_GATE_USER + SXJ_GATE_PASS（HTTP Basic Auth）。
+# 本地默认两者均为空 => 不启用，行为与原版完全一致。
+GATE_USER = os.environ.get('SXJ_GATE_USER', '')
+GATE_PASS = os.environ.get('SXJ_GATE_PASS', '')
+
+
+def gate_enabled():
+    return bool(GATE_USER and GATE_PASS)
 
 
 def ensure_streams():
@@ -658,6 +673,34 @@ class Handler(BaseHTTPRequestHandler):
     def _json(self, code, obj):
         self._send_bytes(code, json.dumps(obj, ensure_ascii=False).encode('utf-8'), 'application/json; charset=utf-8')
 
+    def _gate_ok(self, path):
+        if not gate_enabled() or path == '/healthz':
+            return True
+        auth = self.headers.get('Authorization') or ''
+        if not auth.lower().startswith('basic '):
+            return False
+        try:
+            raw = base64.b64decode(auth.split(None, 1)[1].strip()).decode('utf-8')
+        except Exception:
+            return False
+        if ':' not in raw:
+            return False
+        user, pwd = raw.split(':', 1)
+        return hmac.compare_digest(user, GATE_USER) and hmac.compare_digest(pwd, GATE_PASS)
+
+    def _unauthorized(self):
+        body = json.dumps({'ok': False, 'message': '需要访问授权：请输入部署时配置的用户名和密码。'}, ensure_ascii=False).encode('utf-8')
+        self.send_response(401)
+        self.send_header('WWW-Authenticate', 'Basic realm="SxjStudyConsole", charset="UTF-8"')
+        self.send_header('Content-Type', 'application/json; charset=utf-8')
+        self.send_header('Content-Length', str(len(body)))
+        self.send_header('Cache-Control', 'no-store')
+        self.end_headers()
+        try:
+            self.wfile.write(body)
+        except (BrokenPipeError, ConnectionAbortedError, ConnectionResetError):
+            pass
+
     def _read_json(self):
         try:
             n = int(self.headers.get('Content-Length') or 0)
@@ -691,9 +734,14 @@ class Handler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         path = parsed.path
         qs = parse_qs(parsed.query)
+        if not self._gate_ok(path):
+            self._unauthorized()
+            return
 
         def go():
-            if path in ('/', '/index.html'):
+            if path == '/healthz':
+                self._send_bytes(200, b'ok', 'text/plain; charset=utf-8')
+            elif path in ('/', '/index.html'):
                 try:
                     with open(HTML_FILE, 'rb') as f:
                         data = f.read()
@@ -725,6 +773,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         parsed = urlparse(self.path)
         path = parsed.path
+        if not self._gate_ok(path):
+            self._unauthorized()
+            return
 
         def go():
             try:
@@ -836,21 +887,27 @@ def run_control_window(httpd, url, no_browser=False):
 def main():
     ensure_streams()
     parser = argparse.ArgumentParser(description='安全培训 · 本地学习控制台')
-    parser.add_argument('--host', default='127.0.0.1', help='监听地址，默认仅本机 127.0.0.1')
-    parser.add_argument('--port', type=int, default=None, help='监听端口，默认 8787；被其它程序占用时自动尝试后续端口')
+    parser.add_argument('--host', default=os.environ.get('SXJ_HOST', '127.0.0.1'), help='监听地址，默认仅本机 127.0.0.1；容器内用 0.0.0.0')
+    parser.add_argument('--port', type=int, default=None, help='监听端口，默认取环境变量 PORT 或 8787；被其它程序占用时自动尝试后续端口')
     parser.add_argument('--no-browser', action='store_true', help='启动后不自动打开浏览器')
     parser.add_argument('--no-window', action='store_true', help='EXE 模式不显示小型控制窗口（后台运行）')
     args = parser.parse_args()
+    try:
+        default_port = int(os.environ.get('PORT') or 8787)
+    except ValueError:
+        default_port = 8787
+    if not (1 <= default_port <= 65535):
+        default_port = 8787
     if not os.path.exists(HTML_FILE):
         show_message('启动失败', '找不到界面文件：' + HTML_FILE)
         return 1
     display_host = '127.0.0.1' if args.host in ('0.0.0.0', '', '::') else args.host
-    candidates = [args.port] if args.port else list(range(8787, 8807))
+    candidates = [args.port] if args.port else [p for p in range(default_port, min(65535, default_port + 20) + 1)]
     httpd = None
     last_err = None
     bound_port = None
     for port in candidates:
-        if port == 8787 and existing_console(args.host, port):
+        if existing_console(args.host, port):
             url = 'http://%s:%d/' % (display_host, port)
             print('检测到控制台已经在运行：' + url)
             if not args.no_browser:
@@ -864,7 +921,7 @@ def main():
             last_err = e
             continue
     if httpd is None:
-        msg = '启动失败：%s\n端口 %s 可能被其它程序占用，可用 --port 换一个端口。' % (last_err, candidates[0] if len(candidates) == 1 else '8787-8806')
+        msg = '启动失败：%s\n端口 %s 可能被其它程序占用，可用 --port 换一个端口。' % (last_err, candidates[0] if len(candidates) == 1 else '%d-%d' % (candidates[0], candidates[-1]))
         print(msg)
         if IS_FROZEN and not args.no_window:
             show_message('启动失败', msg)
@@ -873,7 +930,9 @@ def main():
     print('=' * 56)
     print('  %s v%s 已启动' % (APP_NAME, APP_VERSION))
     print('  浏览器打开：' + url)
-    print('  仅监听本机，' + ('关闭控制窗口或按 Ctrl+C 退出' if IS_FROZEN else '按 Ctrl+C 关闭'))
+    print('  监听地址：%s:%d' % (args.host, bound_port))
+    print('  访问保护：' + ('已启用 HTTP Basic Auth（用户 %s）' % GATE_USER if gate_enabled() else '未启用'))
+    print('  退出方式：' + ('关闭控制窗口或按 Ctrl+C' if IS_FROZEN else '按 Ctrl+C'))
     print('  数据目录：' + APP_HOME)
     print('=' * 56, flush=True)
     if IS_FROZEN and not args.no_window:
