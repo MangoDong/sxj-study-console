@@ -21,10 +21,15 @@ param(
   [string]$AcrName = '',
   [string]$ImageTag = 'v1.1.1',
   [string]$GateUser = 'sxjadmin',
-  [string]$GatePass = ''
+  [string]$GatePass = '',
+  [string]$AcrResourceGroup = '',
+  [string]$ImageRepository = '',
+  [switch]$SkipBuild
 )
 $ErrorActionPreference = 'Continue'
 $repoRoot = Split-Path -Parent $PSScriptRoot
+if (-not $AcrResourceGroup) { $AcrResourceGroup = $ResourceGroup }
+if (-not $ImageRepository) { $ImageRepository = $AppName }
 
 function New-RandomPassword([int]$Length = 24) {
   $chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'
@@ -73,28 +78,33 @@ az group create --name $ResourceGroup --location $Location --output none
 if ($LASTEXITCODE -ne 0) { throw '创建资源组失败' }
 
 Write-Host "[2/6] 创建/复用 Azure Container Registry $AcrName..." -ForegroundColor Yellow
-az acr show --name $AcrName --resource-group $ResourceGroup --output none 2>$null | Out-Null
+az acr show --name $AcrName --resource-group $AcrResourceGroup --output none 2>$null | Out-Null
 $acrExists = ($LASTEXITCODE -eq 0)
 if (-not $acrExists) {
-  az acr create --resource-group $ResourceGroup --name $AcrName --sku Basic --admin-enabled true --location $Location --output none
+  az acr create --resource-group $AcrResourceGroup --name $AcrName --sku Basic --admin-enabled true --location $Location --output none
   if ($LASTEXITCODE -ne 0) { throw '创建 ACR 失败' }
 } else {
   az acr update --name $AcrName --admin-enabled true --output none
 }
 
-Write-Host "[3/6] 在 Azure 云端构建 Docker 镜像（az acr build，无需本机 Docker）..." -ForegroundColor Yellow
-Push-Location $repoRoot
-try {
-  az acr build --registry $AcrName --image ("{0}:{1}" -f $AppName, $ImageTag) --file Dockerfile --platform linux/amd64 . --only-show-errors
-  if ($LASTEXITCODE -ne 0) { throw 'az acr build 失败' }
-} finally { Pop-Location }
+if ($SkipBuild) {
+  Write-Host "[3/6] 跳过云端构建，使用已推送的镜像（GitHub Actions 构建）..." -ForegroundColor Yellow
+  az acr repository show-tags --name $AcrName --repository $ImageRepository --output tsv 2>$null
+} else {
+  Write-Host "[3/6] 在 Azure 云端构建 Docker 镜像（az acr build，无需本机 Docker）..." -ForegroundColor Yellow
+  Push-Location $repoRoot
+  try {
+    az acr build --registry $AcrName --image ("{0}:{1}" -f $ImageRepository, $ImageTag) --file Dockerfile --platform linux/amd64 . --only-show-errors
+    if ($LASTEXITCODE -ne 0) { throw 'az acr build 失败（Azure for Students 订阅不支持 ACR Tasks，请改用 -SkipBuild，由 GitHub Actions 构建并推送镜像）' }
+  } finally { Pop-Location }
+}
 
 Write-Host "[4/6] 创建/复用 Container Apps 环境 $AppName-env..." -ForegroundColor Yellow
 $envName = "$AppName-env"
 az containerapp env show --name $envName --resource-group $ResourceGroup --output none 2>$null | Out-Null
 $envExists = ($LASTEXITCODE -eq 0)
 if (-not $envExists) {
-  az containerapp env create --name $envName --resource-group $ResourceGroup --location $Location --output none
+  az containerapp env create --name $envName --resource-group $ResourceGroup --location $Location --logs-destination none --output none
   if ($LASTEXITCODE -ne 0) { throw '创建 Container Apps 环境失败' }
 }
 
@@ -102,7 +112,7 @@ Write-Host "[5/6] 部署容器应用 $AppName（外部 HTTPS 入口，目标端�
 $acrServer = "$AcrName.azurecr.io"
 $acrUser = az acr credential show --name $AcrName --query username --output tsv
 $acrPass = az acr credential show --name $AcrName --query 'passwords[0].value' --output tsv
-$image = "{0}/{1}:{2}" -f $acrServer, $AppName, $ImageTag
+$image = "{0}/{1}:{2}" -f $acrServer, $ImageRepository, $ImageTag
 az containerapp show --name $AppName --resource-group $ResourceGroup --output none 2>$null | Out-Null
 $appExists = ($LASTEXITCODE -eq 0)
 if (-not $appExists) {

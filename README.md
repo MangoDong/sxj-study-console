@@ -177,6 +177,43 @@ git push
 
 > GitHub Pages 只能托管静态介绍与下载页；由于跨域与本地登录态限制，实际提交学习进度请下载 EXE / 源码在本机运行。
 
+## 🐳 Docker 与 Azure 部署
+
+### 容器化运行
+
+仓库根目录提供 [Dockerfile](Dockerfile)，镜像基于 `python:3.12-slim`，以非 root 用户运行，只包含 `sxj_gui.py`、`sxj_brush.py`、`webui.html`、`app.ico`，不包含 token/日志/EXE。
+
+```bash
+docker build -t sxj-study-console:v1.1.1 .
+docker run -d --name sxj-study-console -p 8787:8787 \
+  -e SXJ_GATE_USER=sxjadmin -e SXJ_GATE_PASS=请换成强密码 \
+  -v sxj_data:/data sxj-study-console:v1.1.1
+```
+
+- 默认监听容器内 `0.0.0.0:8787`（`PORT`、`SXJ_HOST` 可覆盖）。
+- `SXJ_GATE_USER` + `SXJ_GATE_PASS`：启用 HTTP Basic Auth，保护整个界面与 API（仅 `/healthz` 免认证，供容器探针使用）。公网部署务必设置。
+- `SXJ_DATA_DIR=/data`：登录态 `.token` 与日志 `logs/` 的存放目录，可挂载持久卷；不挂载时随容器重建失效，重新登录即可。
+- `/healthz` 返回 `200 ok`，Dockerfile 已配置 `HEALTHCHECK`。
+- 所有访问者共享容器内同一个平台登录态，适合单人实例；多人使用请各自本地运行或拆分实例。
+
+### Azure Container Apps
+
+提供的 [scripts/deploy_azure.ps1](scripts/deploy_azure.ps1) 会创建资源组、Azure Container Registry、Container Apps 环境与容器应用，并以 secrets 注入 Basic Auth 凭据。
+
+- **镜像构建**：`az acr build`（ACR Tasks）在 Azure for Students 订阅上会返回 `TasksOperationsNotAllowed`。因此仓库提供 [.github/workflows/docker-publish.yml](.github/workflows/docker-publish.yml)，由 GitHub Actions 构建 `linux/amd64` 镜像并推送到 ACR；需要在仓库 Actions secrets 中配置 `ACR_USERNAME`、`ACR_PASSWORD`。
+- 镜像推送成功后执行：
+
+```powershell
+az login
+.\scripts\deploy_azure.ps1 -ResourceGroup sxj-study-console-rg -Location eastasia `
+  -AcrName <你的ACR名> -AcrResourceGroup sxj-study-console-rg `
+  -AppName sxj-study-console -ImageRepository sxj-study-console -SkipBuild
+```
+
+- 部署成功后脚本输出 `https://<随机前缀>.<区域>.azurecontainerapps.io/`、Basic 用户名与密码；Azure 自动提供 HTTPS 证书。
+- **区域与网络注意**：本项目目标培训平台仅在中国大陆网络可达（实测从 Azure 全球版 East Asia、Japan East 容器出站访问 `www.sxjkaqjypx.com:88` 均连接超时，而本机国内网络正常）。如需部署在 Azure 中国区（由 21Vianet 运营的 `AzureChinaCloud`），必须使用单独的 Azure 中国区账号与订阅；Azure 全球版账号（包括 Azure for Students）无法选择中国北部/东部区域。若仅部署海外区域，界面可以打开，但登录/学习进度请求可能因平台侧网络限制而超时。
+- 部署到海外区域会产生 ACR Basic、Container Apps 等少量费用；测试后可用 `az group delete -n <资源组> --yes` 删除。
+
 ## ❓ FAQ
 
 <details>
