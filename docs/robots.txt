@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mangodong.github.io/sxj-study-console/sitemap.xml

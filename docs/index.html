@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安全培训 · 学习控制台 — 本地学习进度管理桌面工具</title>
+<meta name="description" content="安全培训 · 学习控制台：任务总览、课件进度、三种学习模式、实时日志，一屏掌控。单文件 EXE，免装 Python，数据只保存在本机。">
+<meta name="theme-color" content="#07182e">
+<meta name="author" content="MangoDong">
+<link rel="canonical" href="https://mangodong.github.io/sxj-study-console/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="安全培训 · 学习控制台">
+<meta property="og:description" content="把安全培训的进度，装进一个清晰的界面。单文件 EXE，下载即用。">
+<meta property="og:url" content="https://mangodong.github.io/sxj-study-console/">
+<meta property="og:image" content="https://mangodong.github.io/sxj-study-console/assets/screenshot-dashboard.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" aria-label="安全培训学习控制台 首页">
+      <img src="assets/icon.png" alt="" width="40" height="40">
+      <span class="brand-text">安全培训<em>·</em>学习控制台</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#features">功能特性</a>
+      <a href="#showcase">界面预览</a>
+      <a href="#modes">三种模式</a>
+      <a href="#download">下载</a>
+      <a href="#start">快速开始</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-gh" href="https://github.com/MangoDong/sxj-study-console" target="_blank" rel="noopener" aria-label="GitHub 源码">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.2-.02-2.17-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 015.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.7 5.38-5.27 5.66.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.52 11.52 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a class="btn btn-primary btn-sm" href="downloads/SxjStudyConsole.exe" download>下载 EXE</a>
+      <button class="menu-btn" id="menuBtn" aria-label="打开导航菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div id="top"></div>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <div class="hero-badge"><span class="pulse-dot"></span> v1.1.1 正式发布 <span class="sep"></span> Windows 桌面端 <span class="sep"></span> 本地运行</div>
+      <h1>把安全培训的进度，<br><span class="grad-text">装进一个清晰的界面。</span></h1>
+      <p class="hero-lead">专为安全生产教育培训平台打造的本地学习控制台。任务总览、课件进度、三种学习模式、实时日志，一屏掌控。免装 Python，双击即用。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg btn-glow" href="downloads/SxjStudyConsole.exe" download>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+          立即下载 EXE
+        </a>
+        <a class="btn btn-glass btn-lg" href="#showcase">先看看界面
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="hero-trust">
+        <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg>Windows 10 / 11 x64</span>
+        <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg>单文件 10.8 MB</span>
+        <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg>本地运行 · 数据不出本机</span>
+      </div>
+    </div>
+    <div class="hero-visual" aria-label="控制台主界面预览">
+      <div class="hero-halo" aria-hidden="true"></div>
+      <div class="browser-window">
+        <div class="browser-bar">
+          <div class="win-dots"><i class="r"></i><i class="y"></i><i class="g"></i></div>
+          <div class="addr"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>127.0.0.1:8787</div>
+          <div class="bar-tools"><i></i><i></i><i></i></div>
+        </div>
+        <div class="browser-shot"><img src="assets/screenshot-dashboard.png" alt="学习控制台主界面：左侧任务列表，中间课程与课件进度，右侧学习控制台" width="1600" height="1120" fetchpriority="high"></div>
+      </div>
+      <div class="float-card fc-done"><span class="fc-ico green"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg></span><div><strong>任务已完成</strong><small>5 / 5 个课件</small></div></div>
+      <div class="float-card fc-mode"><span class="fc-ico amber"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12L13 2z"/></svg></span><div><strong>直接模式</strong><small>几秒完成 · 实测可用</small></div></div>
+      <div class="float-card fc-log"><span class="fc-ico blue"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9l3 3-3 3M12.5 15H17"/></svg></span><div><strong>实时日志</strong><small>接口回执 · 服务端回查</small></div></div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="stat-band reveal">
+      <div class="stat-item"><strong data-count="3">3</strong><span>种学习模式</span><small>直接 / 快速渐进 / 拟真渐进</small></div>
+      <div class="stat-sep"></div>
+      <div class="stat-item"><strong data-count="1">1</strong><span>个单文件 EXE</span><small>Python 运行时与前端全部内置</small></div>
+      <div class="stat-sep"></div>
+      <div class="stat-item"><strong data-count="0">0</strong><span>Python 环境依赖</span><small>下载即用，无需 pip install</small></div>
+      <div class="stat-sep"></div>
+      <div class="stat-item"><strong data-count="1">1</strong><span>个本地地址</span><small>仅监听 127.0.0.1，不对外网开放</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="section features" id="features">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">FEATURES</span>
+      <h2>为学习进度而生的<span class="grad-dark">每一个细节</span></h2>
+      <p>不只是一个提交按钮。从看懂任务到了解进度，从选择节奏到实时回查，每一步都清晰可见。</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature-card reveal">
+        <div class="f-icon blue"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 2.5v3M16 2.5v3M3.5 9h17"/></svg></div>
+        <h3>任务一屏总览</h3>
+        <p>进行中任务、待学课件、已完成数量与待学时长实时统计。进行中与历史任务一键切换，状态、学时、截止时间一眼看清。</p>
+        <div class="f-visual tasks-mini"><span class="tm tm-blue"></span><div><b>进行中任务</b><small>当前进行中 · 2.5 学时</small></div><em>进行中</em></div>
+      </article>
+      <article class="feature-card reveal">
+        <div class="f-icon violet"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2.2"/></svg></div>
+        <h3>课件级精细进度</h3>
+        <p>每门课程、每个课件的总时长、已学时长、完成百分比独立展示。进度环、进度条、状态徽标三重反馈，还可以只勾选其中几门课处理。</p>
+        <div class="f-visual progress-mini"><div class="pm-row"><span>示例课程一</span><i><b style="width:100%"></b></i><em>100%</em></div><div class="pm-row"><span>示例课程二</span><i><b style="width:100%"></b></i><em>100%</em></div><div class="pm-row"><span>示例课程三</span><i><b style="width:100%"></b></i><em>100%</em></div></div>
+      </article>
+      <article class="feature-card reveal">
+        <div class="f-icon teal"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg></div>
+        <h3>三种学习模式</h3>
+        <p>直接模式一次报满、最快完成；快速渐进分片上报，留下中间记录；拟真渐进按真实观看秒数等待。不同场景，自由选择节奏。</p>
+        <div class="f-visual chips-mini"><span class="chip amber">⚡ 直接模式</span><span class="chip blue">快速渐进</span><span class="chip teal">拟真渐进</span></div>
+      </article>
+      <article class="feature-card reveal">
+        <div class="f-icon amber"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.7"/></svg></div>
+        <h3>执行前先预览计划</h3>
+        <p>真实提交前可先用 dry-run 生成完整计划日志：会处理哪些课件、跳过哪些已完成项，全部列出，不向服务器写入任何数据。</p>
+        <div class="f-visual preview-mini"><span class="dot-row"><i></i><i></i><i></i></span><code><b>▸ 预览模式</b> 只读生成计划<br><span>已处理 5 / 5 个课件</span><em>预览完成 · 未写入</em></code></div>
+      </article>
+      <article class="feature-card reveal">
+        <div class="f-icon cyan"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9l3 3-3 3M12.5 15H17"/></svg></div>
+        <h3>实时日志与回查</h3>
+        <p>后台任务逐条写入彩色实时日志：接口回执、学时点上报、服务端回查结果一览无余。进度条、当前课件、成功/失败计数同步更新。</p>
+        <div class="f-visual log-mini"><code><span class="ok">✓</span> addRecord：studySecond=1283 finish=1<br><span class="ok">✓</span> overtCourseWarePoint：maxStudySecond=1283<br><span class="ok">✓</span> 回查确认：studySecond=1283 / finish=1</code></div>
+      </article>
+      <article class="feature-card reveal">
+        <div class="f-icon green"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.2c0 4.6-3.1 8.2-7.5 9.8-4.4-1.6-7.5-5.2-7.5-9.8V6L12 3z"/><path d="M8.8 11.7l2.2 2.2 4.2-4.6"/></svg></div>
+        <h3>本地优先，更安心</h3>
+        <p>后端只监听 127.0.0.1，不向任何第三方服务器上传数据。密码只用于换取平台登录态，不落盘、不进日志；登录态仅保存在本机。</p>
+        <div class="f-visual local-mini"><span class="lock-badge"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></span><div><b>127.0.0.1</b><small>仅本机可访问 · 零外部依赖</small></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHOWCASE ============ -->
+<section class="section showcase" id="showcase">
+  <div class="show-glow show-glow-a" aria-hidden="true"></div>
+  <div class="show-glow show-glow-b" aria-hidden="true"></div>
+  <div class="container">
+    <div class="sec-head sec-head-light reveal">
+      <span class="kicker kicker-light">SHOWCASE</span>
+      <h2>登录的那一刻，<span class="grad-text">就已经很舒服。</span></h2>
+      <p>深色品牌卡片 + 清爽白色登录面板，输入账号即可进入学习概览。所有界面均为中文原生设计，无需翻译、无需学习成本。</p>
+    </div>
+    <div class="showcase-grid">
+      <div class="showcase-shot reveal">
+        <div class="shot-frame"><img src="assets/screenshot-login.png" alt="安全培训学习控制台登录界面" width="1600" height="1000" loading="lazy"></div>
+      </div>
+      <div class="showcase-steps">
+        <div class="step reveal"><span class="step-no">01</span><div><h3>登录账号</h3><p>使用培训平台账号密码登录。登录态保存在本机，下次打开自动恢复。</p></div></div>
+        <div class="step reveal"><span class="step-no">02</span><div><h3>挑选任务与课程</h3><p>左侧选中培训任务，中间展开每门课每个课件的进度。默认全选待学课程，也可以自由取消勾选。</p></div></div>
+        <div class="step reveal"><span class="step-no">03</span><div><h3>选模式，看预估</h3><p>直接模式、快速渐进或拟真渐进。界面实时估算处理几个课件、几次请求、分多少片、预计耗时。</p></div></div>
+        <div class="step reveal"><span class="step-no">04</span><div><h3>确认执行，实时回查</h3><p>二次确认后后台线程开始工作，进度、日志实时刷新。完成后自动回查服务端进度并同步界面。</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODES ============ -->
+<section class="section modes" id="modes">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">MODES</span>
+      <h2>三种模式，<span class="grad-dark">按你的节奏来</span></h2>
+      <p>没有唯一正确的节奏。想最快完成，还是想留下更自然的中间记录，选择权在你。</p>
+    </div>
+    <div class="mode-explorer reveal">
+      <div class="mode-tabs" role="tablist" aria-label="学习模式">
+        <button class="mode-tab active" role="tab" aria-selected="true" data-mode="direct">
+          <span class="mt-ico amber"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12L13 2z"/></svg></span>
+          <span class="mt-text"><strong>直接模式 <i>推荐</i></strong><small>一次报满 · 最快完成</small></span>
+          <svg class="mt-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <button class="mode-tab" role="tab" aria-selected="false" data-mode="fast">
+          <span class="mt-ico blue"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V9M4 18h16"/><path d="M8 14l3-3 3 2 4-5"/></svg></span>
+          <span class="mt-text"><strong>快速渐进</strong><small>分片累计 · 短暂间隔</small></span>
+          <svg class="mt-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <button class="mode-tab" role="tab" aria-selected="false" data-mode="realtime">
+          <span class="mt-ico teal"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12.5" r="8"/><path d="M12 8.5v4.2l2.8 1.8M9.5 2.5h5"/></svg></span>
+          <span class="mt-text"><strong>拟真渐进</strong><small>按真实观看秒数等待</small></span>
+          <svg class="mt-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <div class="mode-tip"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.2"/></svg><span>当前任务的课件均配置为视频且未开启随机弹题，三种模式均可正常使用。</span></div>
+      </div>
+      <div class="mode-stage" id="modeStage" data-mode="direct">
+        <div class="stage-head">
+          <div class="stage-ico amber" id="stageIco"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12L13 2z"/></svg></div>
+          <div><div class="stage-title-row"><h3 id="stageTitle">直接模式</h3><span class="stage-badge amber" id="stageBadge">推荐 · 实测可用</span></div><p id="stageTag">一次报满，几秒完成</p></div>
+        </div>
+        <p class="stage-desc" id="stageDesc">在当前进度基础上，一次上报到课件总时长并标记完成，随即上报学时点。整个过程通常只需几秒，适合想尽快完成学习任务的场景。</p>
+        <div class="stage-metrics">
+          <div><span>预计耗时</span><strong id="mTime">几秒</strong></div>
+          <div><span>请求次数</span><strong id="mReq">约 2 次 / 课件</strong></div>
+          <div><span>中间记录</span><strong id="mMid">不产生</strong></div>
+        </div>
+        <div class="stage-demo">
+          <div class="demo-top"><span class="tdots"><i></i><i></i><i></i></span><span id="demoLabel">执行示意 · 直接模式</span><span class="live-pill"><i></i>LIVE</span></div>
+          <div class="demo-body">
+            <div class="demo-course"><span class="dc-ico" id="dcIco"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.2v13.6a.7.7 0 001.1.6l10.4-6.8a.7.7 0 000-1.2L9.1 4.6A.7.7 0 008 5.2z"/></svg></span><div><strong>【演示课程】应急管理与风险识别</strong><small id="dcSub">点击开始后，直接提交完整进度</small></div><em id="dcPct">0%</em></div>
+            <div class="demo-bar" id="demoBar"><i id="demoFill"></i><span class="marker" id="demoMarker"></span></div>
+            <div class="demo-log" id="demoLog"><div><b>15:00:00</b><span>开始处理：示例课程 / 应急管理与风险识别</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOWNLOAD ============ -->
+<section class="section download" id="download">
+  <div class="container">
+    <div class="download-card reveal">
+      <div class="dl-glow" aria-hidden="true"></div>
+      <div class="dl-main">
+        <div class="dl-icon"><img src="assets/icon.png" alt="应用图标" width="84" height="84"></div>
+        <span class="kicker kicker-light">DOWNLOAD</span>
+        <h2>下载即用，<br>无需配置任何环境。</h2>
+        <p>一个 EXE 包含全部运行时、后端服务与前端界面。双击弹出控制小窗口并自动打开浏览器，Windows 10/11 x64 即可运行。</p>
+        <div class="dl-actions">
+          <a class="btn btn-white btn-lg" href="downloads/SxjStudyConsole.exe" download>
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+            下载 SxjStudyConsole.exe
+          </a>
+          <a class="btn btn-glass btn-lg" href="https://github.com/MangoDong/sxj-study-console" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.2-.02-2.17-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 015.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.7 5.38-5.27 5.66.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.52 11.52 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            查看 GitHub 源码
+          </a>
+        </div>
+      </div>
+      <div class="dl-side">
+        <div class="dl-spec"><span>版本</span><strong>v1.1.1 <em>稳定版</em></strong></div>
+        <div class="dl-spec"><span>运行平台</span><strong>Windows 10 / 11 · x64</strong></div>
+        <div class="dl-spec"><span>文件大小</span><strong>11,319,193 字节 <small>约 10.8 MB</small></strong></div>
+        <div class="dl-spec"><span>运行环境</span><strong>免安装 Python · 单文件绿色版</strong></div>
+        <div class="dl-spec"><span>本地地址</span><strong><code>http://127.0.0.1:8787/</code></strong></div>
+        <div class="dl-spec sha"><span>SHA-256</span><div class="sha-box"><code id="shaText">304bbfcf0ca848285a27f40c67fb78753e31d0e792bde55e5bc5f5de350b0e2a</code><button id="copySha" title="复制校验值" aria-label="复制 SHA-256"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg></button></div></div>
+      </div>
+    </div>
+    <div class="dl-notes reveal">
+      <div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.2c0 4.6-3.1 8.2-7.5 9.8-4.4-1.6-7.5-5.2-7.5-9.8V6L12 3z"/><path d="M8.8 11.7l2.2 2.2 4.2-4.6"/></svg><p><strong>文件本身不含任何账号或登录态。</strong>首次运行请在界面登录你的账号，登录态只保存在 exe 同级目录的 <code>.token</code>。</p></div>
+      <div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.2v.2"/></svg><p><strong>关于未签名提示：</strong>EXE 未购买商业代码签名，个别电脑首次运行可能弹 Windows SmartScreen“未知发布者”，点“更多信息 → 仍要运行”即可。若单位电脑限制未知程序，可改用源码运行。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUICK START ============ -->
+<section class="section quickstart" id="start">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">QUICK START</span>
+      <h2>三步开始，<span class="grad-dark">一分钟上手</span></h2>
+      <p>不需要安装 Python、不需要配置环境变量，也不需要改任何代码。</p>
+    </div>
+    <div class="start-grid">
+      <div class="start-steps reveal">
+        <div class="start-step"><span>1</span><div><h3>下载 EXE</h3><p>点击上方下载按钮，把 <code>SxjStudyConsole.exe</code> 保存到任意目录。</p></div></div>
+        <div class="start-step"><span>2</span><div><h3>双击运行</h3><p>弹出控制小窗口后，浏览器自动打开控制台。若没有自动打开，点窗口里的“打开控制台”。</p></div></div>
+        <div class="start-step"><span>3</span><div><h3>登录并开始学习</h3><p>登录培训平台账号，确认任务与勾选的课程，先用“预览计划”看一眼，再点“开始学习”并确认。</p></div></div>
+        <div class="start-extra">
+          <span class="mini-label">可选启动参数</span>
+          <div class="flag-list"><code>--port 9000</code><code>--no-browser</code><code>--no-window</code></div>
+        </div>
+      </div>
+      <div class="code-card reveal">
+        <div class="code-head"><span class="tdots"><i></i><i></i><i></i></span><span>快速开始 · PowerShell / CMD</span><button class="code-copy" id="copyCmd" aria-label="复制命令"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg><span>复制</span></button></div>
+        <pre id="cmdBlock"><code><span class="c-comment"># 方式一：直接双击 EXE（推荐）</span>
+<span class="c-prompt">PS&gt;</span> .\SxjStudyConsole.exe
+
+<span class="c-comment"># 可选：指定端口 / 不自动开浏览器 / 后台运行</span>
+<span class="c-prompt">PS&gt;</span> .\SxjStudyConsole.exe --port 9000
+<span class="c-prompt">PS&gt;</span> .\SxjStudyConsole.exe --no-browser --no-window
+
+<span class="c-comment"># 方式二：从源码运行（需要 Python 3.10+）</span>
+<span class="c-prompt">PS&gt;</span> git clone https://github.com/MangoDong/sxj-study-console.git
+<span class="c-prompt">PS&gt;</span> cd sxj-study-console
+<span class="c-prompt">PS&gt;</span> python sxj_gui.py
+<span class="c-comment"># 浏览器打开 http://127.0.0.1:8787/</span></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section faq" id="faq">
+  <div class="container faq-wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">FAQ</span>
+      <h2>你可能想知道的</h2>
+      <p>关于安全、隐私、使用方式和常见问题的简短回答。</p>
+    </div>
+    <div class="faq-list reveal">
+      <details open><summary>账号密码会被上传到你们的服务器吗？<i></i></summary><p>不会。这个网站只是一个静态介绍与下载页，没有任何后端服务器。真正运行时，控制台在你自己的电脑上启动本地服务，账号密码仅用于向培训平台官方登录接口换取登录态；密码不落盘、不写入日志，登录态只保存在本机的 <code>.token</code> 文件中。</p></details>
+      <details><summary>这个网页本身能直接登录并提交学习进度吗？<i></i></summary><p>不能。为了绕开浏览器跨域限制并安全保存本地登录态，实际功能由本地 EXE（或 Python 源码）提供，页面只负责产品展示与下载。下载后运行在 <code>127.0.0.1:8787</code>，界面与截图一致。</p></details>
+      <details><summary>三种学习模式怎么选？<i></i></summary><p>只想尽快完成、确认当前任务没有随机弹题时，选<strong>直接模式</strong>，几秒即可报满。若希望留下若干中间学习记录，可选<strong>快速渐进</strong>（每片之间只等待很短的自定义间隔）或<strong>拟真渐进</strong>（每片按真实观看秒数等待，节奏最接近正常播放，但总耗时接近视频时长）。</p></details>
+      <details><summary>已完成课件为什么默认不处理？可以补报吗？<i></i></summary><p>已完成的课件会自动跳过，避免重复请求。如果确需补记学时点，可以勾选“强制重报已完成课件”，脚本会再次上报完整时长与学时点；该接口操作是幂等的。</p></details>
+      <details><summary>运行中关闭浏览器会发生什么？<i></i></summary><p>本地服务仍在后台运行，重新点控制小窗口的“打开控制台”即可继续查看进度。要完全停止服务，请点“退出服务”或直接关闭控制小窗口；已成功提交的进度不会因停止而回滚。</p></details>
+      <details><summary>需要联网吗？支持哪些系统？<i></i></summary><p>程序本身是单文件离线 EXE，不需要下载依赖，但提交学习进度时需要能访问培训平台。支持 Windows 10 / 11 x64。部分浏览器或网络环境如果关闭标签页后连接重置，不会影响已提交数据。</p></details>
+      <details><summary>项目是官方的吗？<i></i></summary><p>不是。本项目是非官方的个人开源工具，与培训平台及其运营单位没有隶属或合作关系，仅供学习、研究与个人已授权账号的进度管理使用。请遵守所在单位与平台的使用规定。</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="36" height="36"><span class="brand-text">安全培训<em>·</em>学习控制台</span></a>
+      <p>把学习进度，装进一个清晰的界面。<br>本地运行 · 单文件 EXE · 开源可审计</p>
+    </div>
+    <div class="footer-cols">
+      <div><h4>产品</h4><a href="#features">功能特性</a><a href="#modes">三种模式</a><a href="#download">下载 EXE</a><a href="#start">快速开始</a></div>
+      <div><h4>资源</h4><a href="https://github.com/MangoDong/sxj-study-console" target="_blank" rel="noopener">GitHub 仓库</a><a href="https://github.com/MangoDong/sxj-study-console/issues" target="_blank" rel="noopener">问题反馈</a><a href="https://github.com/MangoDong/sxj-study-console/blob/main/README.md" target="_blank" rel="noopener">使用文档</a></div>
+      <div><h4>关于</h4><span>版本 v1.1.1</span><span>Windows 10 / 11 x64</span><span>MIT License</span></div>
+    </div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 安全培训 · 学习控制台</span><span>非官方开源项目 · 仅供学习与交流</span><span class="footer-host">本页为纯静态站点，不收集任何访问数据</span></div>
+</footer>
+<button class="to-top" id="toTop" aria-label="回到顶部"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
+<script src="app.js" defer></script>
+</body>
+</html>

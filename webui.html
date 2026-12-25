@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安全培训 · 学习控制台</title>
+<style>
+:root{
+  --ink:#0b1f3a; --ink-2:#17365d; --text:#22344d; --muted:#6b7c93; --faint:#93a3b8;
+  --line:#e4ebf4; --line-2:#eef2f7; --bg:#eef4fa; --card:#ffffff;
+  --blue:#1d5fe0; --blue-2:#0ea5e9; --cyan:#06b6d4; --teal:#0d9488; --green:#059669; --amber:#d97706; --red:#dc2626;
+  --radius:20px; --shadow:0 22px 50px -26px rgba(11,31,58,.35), 0 2px 8px rgba(11,31,58,.04);
+  --font:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  --mono:"Cascadia Code","JetBrains Mono",Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--font);color:var(--text);background:radial-gradient(circle at 8% -4%,#dceefe 0,transparent 32%),radial-gradient(circle at 100% 10%,#e0f7f4 0,transparent 28%),linear-gradient(180deg,#eff5fb 0%,#f6f8fb 100%);min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+a{color:var(--blue);text-decoration:none}
+::selection{background:#bfdbfe;color:#0b1f3a}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:#94a3b8}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- top bar ---------- */
+.topbar-wrap{position:relative;background:linear-gradient(118deg,#07182e 0%,#0b2747 46%,#0b4257 100%);color:#fff;overflow:hidden}
+.topbar-wrap::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-120px;top:-330px;background:radial-gradient(circle,rgba(56,189,248,.28),transparent 68%);pointer-events:none}
+.topbar-wrap::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;left:22%;bottom:-280px;background:radial-gradient(circle,rgba(45,212,191,.2),transparent 68%);pointer-events:none}
+.topbar{position:relative;z-index:2;max-width:1560px;margin:0 auto;padding:16px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.logo-box{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#38bdf8,#2563eb 55%,#0d9488);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px -6px rgba(14,165,233,.65),inset 0 1px 0 rgba(255,255,255,.35);flex:none}
+.logo-box svg{width:25px;height:25px}
+.brand-text h1{margin:0;font-size:18px;font-weight:650;letter-spacing:.4px;line-height:1.25}
+.brand-text p{margin:3px 0 0;font-size:11.5px;color:#9fc3df;letter-spacing:.7px}
+.top-right{display:flex;align-items:center;gap:14px}
+.service-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.11);font-size:12px;color:#cfe7f7;white-space:nowrap}
+.service-pill i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.16);display:inline-block}
+.user-chip{display:flex;align-items:center;gap:10px;padding:5px 6px 5px 6px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(145deg,#fbbf24,#f97316);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#fff;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.user-meta{display:flex;flex-direction:column;line-height:1.25;padding-right:2px}
+.user-meta strong{font-size:13px;font-weight:600;color:#fff;white-space:nowrap}
+.user-meta span{font-size:11px;color:#a9cbe2;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.logout-btn{width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#d7e9f5;display:flex;align-items:center;justify-content:center;transition:.2s}
+.logout-btn:hover{background:rgba(248,113,113,.28);color:#fff}
+.logout-btn svg{width:15px;height:15px}
+
+/* ---------- shared card ---------- */
+.card{background:var(--card);border:1px solid rgba(226,234,244,.9);border-radius:var(--radius);box-shadow:var(--shadow)}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue);margin:0 0 7px}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:650;line-height:1.65;white-space:nowrap}
+.badge-running{background:#dbeafe;color:#1d4ed8}
+.badge-running::before{content:"";width:5px;height:5px;border-radius:50%;background:#2563eb;display:inline-block}
+.badge-ended{background:#e9eef5;color:#64748b}
+.badge-done{background:#d1fae5;color:#047857}
+.badge-pending{background:#fef3c7;color:#b45309}
+.badge-info{background:#e0f2fe;color:#0369a1}
+.badge-muted{background:#eef2f7;color:#64748b}
+.badge-danger{background:#fee2e2;color:#b91c1c}
+.badge-purple{background:#ede9fe;color:#6d28d9}
+
+/* ---------- login ---------- */
+main{max-width:1560px;margin:0 auto;padding:26px 30px 34px}
+.login-shell{position:relative;display:grid;grid-template-columns:1.08fr .92fr;min-height:640px;border-radius:30px;overflow:hidden;background:linear-gradient(132deg,#07182e 0%,#0b2a4c 48%,#0c4f60 100%);box-shadow:0 34px 80px -34px rgba(7,24,46,.65);animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.login-shell::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(120deg,#000 0%,transparent 72%);pointer-events:none}
+.login-shell::after{content:"";position:absolute;width:620px;height:620px;border-radius:50%;right:-120px;top:-220px;background:radial-gradient(circle,rgba(56,189,248,.34),rgba(56,189,248,0) 68%);pointer-events:none}
+.login-left{position:relative;z-index:1;padding:64px 26px 54px 64px;color:#fff;display:flex;flex-direction:column;justify-content:center}
+.login-kicker{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 13px;border-radius:999px;background:rgba(125,211,252,.12);border:1px solid rgba(125,211,252,.22);color:#7dd3fc;font-size:11.5px;font-weight:600;letter-spacing:1.5px}
+.login-kicker i{width:6px;height:6px;border-radius:50%;background:#38bdf8;display:inline-block;box-shadow:0 0 0 4px rgba(56,189,248,.16)}
+.login-left h2{margin:24px 0 0;font-size:47px;line-height:1.23;font-weight:700;letter-spacing:.5px}
+.login-left h2 span{background:linear-gradient(92deg,#7dd3fc,#5eead4 60%,#fde68a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.login-left p.lead{margin:20px 0 0;max-width:520px;color:#b8d3e8;font-size:15px;line-height:1.9}
+.login-features{margin:38px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px}
+.login-features li{display:flex;gap:13px;align-items:flex-start;max-width:480px}
+.feat-ico{width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;flex:none;color:#67e8f9}
+.feat-ico svg{width:18px;height:18px}
+.login-features strong{display:block;font-size:14px;font-weight:600;color:#f0f8ff;margin-bottom:3px}
+.login-features span{font-size:12.5px;color:#93b6d1;line-height:1.6}
+.login-foot{margin-top:auto;padding-top:34px;display:flex;align-items:center;gap:8px;color:#7ea5c4;font-size:11.5px;letter-spacing:.4px}
+.login-foot svg{width:13px;height:13px}
+.login-right{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;padding:36px 54px 36px 20px}
+.login-card{width:100%;max-width:410px;background:#fff;border-radius:24px;padding:38px 36px 32px;color:var(--text);box-shadow:0 30px 60px -22px rgba(2,15,32,.55);animation:rise .65s .08s cubic-bezier(.2,.8,.2,1) both}
+.login-card h3{margin:0;color:var(--ink);font-size:24px;font-weight:700;letter-spacing:.3px}
+.login-card .sub{margin:8px 0 28px;color:var(--muted);font-size:13px;line-height:1.6}
+.field{margin-bottom:17px}
+.field label{display:block;margin-bottom:7px;font-size:12.5px;font-weight:600;color:#3c506b}
+.input-wrap{position:relative}
+.input-wrap .lead-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#94a3b8;pointer-events:none}
+.input-wrap input{width:100%;height:48px;border-radius:13px;border:1.5px solid #dfe7f1;background:#f8fafd;padding:0 44px 0 42px;font-size:14px;color:var(--ink);outline:none;transition:.2s}
+.input-wrap input::placeholder{color:#a6b4c6}
+.input-wrap input:focus{border-color:#60a5fa;background:#fff;box-shadow:0 0 0 4px rgba(59,130,246,.12)}
+.pwd-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#64748b;font-size:12px;padding:7px 8px;border-radius:8px}
+.pwd-toggle:hover{background:#eef4fb;color:var(--blue)}
+.login-error{display:none;align-items:flex-start;gap:8px;margin:0 0 14px;padding:10px 12px;border-radius:11px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:12.5px;line-height:1.55}
+.login-error.show{display:flex}
+.login-error svg{width:15px;height:15px;flex:none;margin-top:2px}
+.btn-login{width:100%;height:49px;border:0;border-radius:13px;background:linear-gradient(100deg,#1d5fe0,#0e91c9 58%,#0d9488);color:#fff;font-size:15px;font-weight:650;letter-spacing:1px;box-shadow:0 12px 24px -10px rgba(29,95,224,.65);transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px}
+.btn-login:hover{transform:translateY(-1px);box-shadow:0 16px 28px -10px rgba(29,95,224,.7);filter:brightness(1.04)}
+.btn-login:active{transform:translateY(0)}
+.btn-login:disabled{opacity:.72;cursor:wait;transform:none}
+.btn-login svg{width:17px;height:17px}
+.spinner{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .7s linear infinite;display:none}
+.btn-login.loading .spinner{display:inline-block}
+.btn-login.loading .login-arrow{display:none}
+.login-note{margin:20px 0 0;padding-top:17px;border-top:1px dashed #e1e9f2;display:flex;gap:8px;align-items:flex-start;color:#8595a8;font-size:11.5px;line-height:1.65}
+.login-note svg{width:14px;height:14px;flex:none;margin-top:2px;color:#94a3b8}
+
+/* ---------- dashboard overview ---------- */
+#dashboard{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+.overview{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;margin-bottom:20px;padding:4px 4px 0}
+.overview h2{margin:0;color:var(--ink);font-size:27px;font-weight:700;letter-spacing:.3px;line-height:1.35}
+.overview h2 .wave{display:inline-block;margin-left:5px}
+.overview p.sub{margin:7px 0 0;color:var(--muted);font-size:13.5px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(152px,1fr));gap:13px;flex:none}
+.stat-card{display:flex;align-items:center;gap:12px;padding:14px 17px 14px 15px;border-radius:17px;background:rgba(255,255,255,.82);border:1px solid rgba(226,234,244,.95);box-shadow:0 10px 26px -18px rgba(11,31,58,.28);backdrop-filter:blur(8px);min-width:0}
+.stat-ico{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.stat-ico svg{width:19px;height:19px}
+.stat-ico.blue{background:linear-gradient(145deg,#e0edff,#dbeafe);color:#2563eb}
+.stat-ico.amber{background:linear-gradient(145deg,#fff4dc,#fef3c7);color:#d97706}
+.stat-ico.green{background:linear-gradient(145deg,#dcfce7,#d1fae5);color:#059669}
+.stat-ico.violet{background:linear-gradient(145deg,#ede9fe,#e0e7ff);color:#6d28d9}
+.stat-info{display:flex;flex-direction:column;min-width:0}
+.stat-info span{font-size:11.5px;color:var(--muted);white-space:nowrap;margin-bottom:2px}
+.stat-info strong{font-size:22px;font-weight:700;color:var(--ink);line-height:1.15;letter-spacing:-.2px;white-space:nowrap}
+.stat-info strong small{font-size:12px;font-weight:500;color:var(--muted);margin-left:3px;letter-spacing:0}
+.stat-info em{font-style:normal;font-size:15px;font-weight:650;color:var(--ink)}
+
+/* ---------- workspace ---------- */
+.workspace{display:grid;grid-template-columns:328px minmax(0,1fr) 356px;gap:18px;align-items:start}
+.missions-panel{overflow:hidden;display:flex;flex-direction:column;max-height:calc(100vh - 190px);min-height:560px;position:sticky;top:18px}
+.panel-head{padding:20px 20px 12px}
+.panel-title{display:flex;align-items:center;gap:9px;margin-bottom:13px}
+.panel-title .t-ico{width:31px;height:31px;border-radius:10px;background:linear-gradient(145deg,#e0edff,#dbeafe);color:#2563eb;display:flex;align-items:center;justify-content:center;flex:none}
+.panel-title .t-ico svg{width:16px;height:16px}
+.panel-title h3{margin:0;font-size:15px;font-weight:700;color:var(--ink);flex:1;letter-spacing:.2px}
+.panel-title small{font-size:11px;color:var(--faint)}
+.seg{display:flex;padding:4px;background:#edf2f8;border-radius:11px;gap:2px}
+.seg button{flex:1;border:0;background:transparent;padding:7px 6px;border-radius:8px;font-size:12px;font-weight:600;color:#64748b;transition:.2s}
+.seg button.active{background:#fff;color:var(--ink);box-shadow:0 2px 7px rgba(15,35,70,.1)}
+.seg button .cnt{font-weight:500;opacity:.7;margin-left:2px}
+.mission-list{padding:5px 11px 14px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:7px}
+.mission-item{display:block;width:100%;text-align:left;background:transparent;border:1.5px solid transparent;border-radius:15px;padding:12px 12px 12px 14px;transition:.18s;position:relative;color:inherit}
+.mission-item:hover{background:#f7fafd}
+.mission-item.selected{background:linear-gradient(135deg,#edf5ff 0%,#ecfeff 100%);border-color:#a5d8f5;box-shadow:0 8px 18px -14px rgba(29,95,224,.45)}
+.mission-item.selected::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,#2563eb,#06b6d4)}
+.m-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:6px}
+.m-hours{margin-left:auto;font-size:11px;color:#8a6a1a;background:#fef7dd;border-radius:6px;padding:1px 6px;font-weight:600;white-space:nowrap}
+.m-title{margin:0;font-size:13.5px;font-weight:600;line-height:1.5;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.m-meta{display:flex;align-items:center;gap:5px;margin-top:7px;font-size:11px;color:var(--faint)}
+.m-meta svg{width:11.5px;height:11.5px;flex:none}
+.m-prog{margin-left:auto;color:#47617f;font-weight:600}
+.m-prog.ok{color:#059669}
+.m-empty{padding:34px 16px;text-align:center;color:var(--faint);font-size:12.5px;line-height:1.8}
+
+/* ---------- detail ---------- */
+.detail-card{padding:24px 24px 22px;min-height:560px}
+.detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.detail-head .dh-main{min-width:0;flex:1}
+.detail-head h2{margin:0;font-size:20px;line-height:1.5;color:var(--ink);font-weight:700;letter-spacing:.1px}
+.detail-badges{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:7px}
+.ring{width:82px;height:82px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;position:relative;background:conic-gradient(#10b981 calc(var(--p,0)*1%),#e4ebf4 0);transition:.5s}
+.ring-inner{width:66px;height:66px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px #eef3f9}
+.ring-inner strong{font-size:17px;color:var(--ink);font-weight:700;line-height:1.15}
+.ring-inner span{font-size:9.5px;color:var(--muted);margin-top:2px;letter-spacing:.5px}
+.meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px 8px;margin-top:13px}
+.meta-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:8px;background:#f4f7fb;color:#526b88;font-size:11.5px;line-height:1.5}
+.meta-chip svg{width:12.5px;height:12.5px;color:#8aa0b8;flex:none}
+.meta-chip.mono{font-family:var(--mono);font-size:11px;letter-spacing:0}
+.overall{margin-top:18px;padding:14px 16px;border-radius:14px;background:linear-gradient(105deg,#f3f8ff,#f0fbfa);border:1px solid #e3eef8}
+.overall-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;font-size:12px;color:#526b88}
+.overall-top strong{color:var(--ink);font-weight:650}
+.overall-top .num{font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:99px;background:#e1eaf3;overflow:hidden;position:relative}
+.bar>i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2563eb,#06b6d4);transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.bar.green>i{background:linear-gradient(90deg,#059669,#34d399)}
+.bar.amber>i{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+.section-row{display:flex;align-items:center;gap:8px;margin:21px 0 10px}
+.section-row h4{margin:0;font-size:13px;font-weight:700;color:var(--ink);letter-spacing:.2px}
+.section-row .count{font-size:11px;color:var(--muted);background:#eef3f9;border-radius:99px;padding:1px 8px;font-weight:600}
+.course-list{display:flex;flex-direction:column;gap:11px}
+.course-card{border:1.5px solid #e7edf5;border-radius:15px;background:#fff;overflow:hidden;transition:.2s}
+.course-card.unselected{background:#fbfcfe}
+.course-card.unselected .course-body{opacity:.55}
+.course-card.is-done{border-color:#d5eee5}
+.course-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(92deg,#fafcff,#fff)}
+.course-card.is-done .course-head{background:linear-gradient(92deg,#f5fdf9,#fff)}
+.cbo{appearance:none;-webkit-appearance:none;width:17px;height:17px;border:1.5px solid #c3d0df;border-radius:5px;background:#fff;cursor:pointer;position:relative;flex:none;transition:.15s;margin:0}
+.cbo:checked{background:linear-gradient(145deg,#2563eb,#0ea5e9);border-color:transparent}
+.cbo:checked::after{content:"";position:absolute;left:4.6px;top:1.4px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(43deg)}
+.cbo:disabled{opacity:.4;cursor:not-allowed}
+.course-no{width:28px;height:28px;border-radius:9px;background:#eaf2ff;color:#2563eb;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;flex:none;font-variant-numeric:tabular-nums}
+.course-card.is-done .course-no{background:#e3f8ef;color:#059669}
+.course-name{margin:0;font-size:13.5px;font-weight:650;color:var(--ink);line-height:1.45;flex:1;min-width:0}
+.course-tags{display:flex;gap:5px;align-items:center;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.course-body{border-top:1px solid #eef2f7}
+.ware{display:flex;align-items:center;gap:11px;padding:11px 15px 11px 15px}
+.ware+.ware{border-top:1px dashed #edf1f6}
+.ware-ico{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none;background:linear-gradient(145deg,#e0edff,#e0f2fe);color:#2563eb}
+.ware-ico.pdf{background:linear-gradient(145deg,#fff0e6,#ffe4e6);color:#e11d48}
+.ware-ico svg{width:16px;height:16px}
+.ware-main{flex:1;min-width:0}
+.ware-name{font-size:12.8px;font-weight:550;color:#2c425e;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}
+.ware-progress{display:flex;align-items:center;gap:9px}
+.ware-progress .bar{flex:1;height:6px}
+.ware-progress .time{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ware-progress .time b{color:#3c5878;font-weight:600}
+.ware-right{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}
+.ware-pct{font-size:11.5px;font-weight:700;color:#2563eb;font-variant-numeric:tabular-nums}
+.ware-pct.ok{color:#059669}
+.course-note{padding:11px 15px;font-size:12px;color:#8595a8;line-height:1.65;border-top:1px solid #eef2f7}
+.course-note.err{color:#b91c1c;background:#fef7f7}
+.detail-loading{padding:8px 0}
+.sk{border-radius:12px;background:linear-gradient(100deg,#edf2f7 30%,#f7fafc 50%,#edf2f7 70%);background-size:200% 100%;animation:shimmer 1.2s infinite linear}
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:480px;color:var(--muted);padding:30px}
+.empty-state .big-ico{width:72px;height:72px;border-radius:22px;background:linear-gradient(145deg,#e8f1ff,#e0f7f5);display:flex;align-items:center;justify-content:center;color:#3b82f6;margin-bottom:18px}
+.empty-state .big-ico svg{width:34px;height:34px}
+.empty-state h3{margin:0 0 8px;color:var(--ink);font-size:17px;font-weight:650}
+.empty-state p{margin:0;font-size:13px;line-height:1.8;max-width:360px}
+.empty-state .retry{margin-top:16px;border:1px solid #cbd9ea;background:#fff;color:var(--blue);border-radius:10px;padding:8px 18px;font-size:13px;font-weight:600}
+.empty-state .retry:hover{background:#f0f7ff}
+
+/* ---------- control panel ---------- */
+.control-zone{display:flex;flex-direction:column;gap:15px;position:sticky;top:18px}
+.action-card{padding:20px 19px 19px}
+.ac-head{display:flex;align-items:center;gap:10px;margin-bottom:15px}
+.ac-head .ac-ico{width:35px;height:35px;border-radius:11px;background:linear-gradient(145deg,#1d5fe0,#0e91c9);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 7px 14px -7px rgba(29,95,224,.6)}
+.ac-head .ac-ico svg{width:17px;height:17px}
+.ac-head h3{margin:0;font-size:15px;font-weight:700;color:var(--ink);line-height:1.3}
+.ac-head p{margin:2px 0 0;font-size:11.5px;color:var(--muted)}
+.mode-list{display:flex;flex-direction:column;gap:8px}
+.mode-card{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:13px;border:1.5px solid #e6edf5;cursor:pointer;transition:.18s;position:relative;background:#fff}
+.mode-card:hover{border-color:#c8d9ee;background:#fbfdff}
+.mode-card input{position:absolute;opacity:0;pointer-events:none}
+.mode-card.selected{border-color:#5ea3f5;background:linear-gradient(100deg,#f1f7ff,#effbfd);box-shadow:0 7px 16px -13px rgba(29,95,224,.5)}
+.mode-ico{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.mode-ico svg{width:16px;height:16px}
+.mode-ico.direct{background:#fff1dc;color:#d97706}
+.mode-ico.fast{background:#e0edff;color:#2563eb}
+.mode-ico.real{background:#dcfaf3;color:#0d9488}
+.mode-text{flex:1;min-width:0}
+.mode-title{font-size:13px;font-weight:650;color:var(--ink);display:flex;align-items:center;gap:5px;line-height:1.4}
+.mode-title .tag{font-size:9.5px;font-weight:700;color:#047857;background:#d1fae5;border-radius:5px;padding:1px 5px;letter-spacing:.2px}
+.mode-desc{font-size:11px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.radio-dot{width:16px;height:16px;border-radius:50%;border:1.5px solid #c5d2e1;flex:none;position:relative;transition:.18s;background:#fff}
+.mode-card.selected .radio-dot{border-color:#2563eb;background:#2563eb}
+.mode-card.selected .radio-dot::after{content:"";position:absolute;left:4.3px;top:4.3px;width:5.5px;height:5.5px;border-radius:50%;background:#fff}
+.inc-options{margin-top:10px;padding:11px 12px 10px;background:#f6f9fc;border:1px solid #e8eef6;border-radius:12px;display:flex;gap:9px;animation:rise .22s ease both}
+.inc-field{flex:1;min-width:0}
+.inc-field label{display:block;font-size:10.5px;font-weight:600;color:#64748b;margin-bottom:5px}
+.inc-field .ipt-wrap{position:relative}
+.inc-field input{width:100%;height:34px;border:1.5px solid #dce6f0;border-radius:9px;background:#fff;padding:0 34px 0 9px;font-size:12.5px;font-weight:600;color:var(--ink);outline:none;font-variant-numeric:tabular-nums}
+.inc-field input:focus{border-color:#60a5fa;box-shadow:0 0 0 3px rgba(59,130,246,.1)}
+.inc-field .unit{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:10.5px;color:#94a3b8;pointer-events:none}
+.rt-note{display:none;align-items:center;gap:7px;padding:8px 10px;border-radius:9px;background:#ecfdf8;border:1px solid #c8f1e5;color:#0f766e;font-size:11.5px;line-height:1.5;margin-top:10px}
+.rt-note.show{display:flex}
+.rt-note svg{width:14px;height:14px;flex:none}
+.scope-box{margin-top:12px;padding:10px 12px;border-radius:12px;background:#f8fafd;border:1px dashed #dbe5f0}
+.scope-box .lbl{font-size:10.5px;font-weight:700;color:#8a9bb0;letter-spacing:.8px;margin-bottom:4px}
+.scope-box .val{font-size:12.5px;color:#40587a;line-height:1.6}
+.scope-box .val strong{color:var(--blue);font-weight:700}
+.scope-box .val .ok{color:#059669;font-weight:700}
+.scope-box .val .force{color:#b45309;font-weight:600}
+.check-row{display:flex;align-items:flex-start;gap:8px;margin-top:12px;cursor:pointer;user-select:none}
+.check-row input{appearance:none;-webkit-appearance:none;width:16px;height:16px;border:1.5px solid #c3d0df;border-radius:5px;background:#fff;position:relative;flex:none;margin:2px 0 0 0;cursor:pointer;transition:.15s}
+.check-row input:checked{background:linear-gradient(145deg,#f59e0b,#f97316);border-color:transparent}
+.check-row input:checked::after{content:"";position:absolute;left:4.1px;top:1px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(43deg)}
+.check-row .cr-text{font-size:12px;font-weight:600;color:#40587a;line-height:1.5}
+.check-row .cr-text small{display:block;font-size:10.5px;font-weight:400;color:#8a9bb0;margin-top:1px;line-height:1.5}
+.all-done{display:flex;align-items:flex-start;gap:8px;margin-top:11px;padding:9px 11px;border-radius:11px;background:linear-gradient(100deg,#ecfdf5,#f0fdfa);border:1px solid #bbf7e1;color:#047857;font-size:11.5px;line-height:1.6;animation:rise .22s ease both}
+.all-done svg{width:15px;height:15px;flex:none;margin-top:2px}
+.estimate{display:flex;align-items:flex-start;gap:7px;margin-top:11px;font-size:11.5px;color:#6b7c93;line-height:1.65}
+.estimate svg{width:14px;height:14px;flex:none;margin-top:2px;color:#8a9bb0}
+.btn-row{display:grid;grid-template-columns:1.18fr .82fr;gap:9px;margin-top:13px}
+.btn{height:44px;border-radius:12px;border:0;font-size:13.5px;font-weight:650;letter-spacing:.3px;display:flex;align-items:center;justify-content:center;gap:7px;transition:.2s}
+.btn svg{width:15px;height:15px}
+.btn-primary{background:linear-gradient(100deg,#1d5fe0,#0e91c9 62%,#0d9488);color:#fff;box-shadow:0 12px 22px -11px rgba(29,95,224,.7)}
+.btn-primary:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 15px 24px -11px rgba(29,95,224,.75);filter:brightness(1.04)}
+.btn-ghost{background:#fff;color:#33557f;border:1.5px solid #d7e3f0}
+.btn-ghost:hover:not(:disabled){background:#f3f8ff;border-color:#b9d2ee;color:#1d5fe0}
+.btn:disabled{opacity:.48;cursor:not-allowed;box-shadow:none;transform:none}
+.btn:active:not(:disabled){transform:translateY(0) scale(.985)}
+
+/* ---------- job card ---------- */
+.job-card{padding:17px 17px 16px;animation:rise .3s ease both}
+.job-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}
+.job-title{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.job-title svg{width:16px;height:16px;color:#2563eb}
+.job-title small{font-family:var(--mono);font-size:10px;font-weight:500;color:var(--faint);letter-spacing:.2px}
+.job-progress-info{display:flex;align-items:center;justify-content:space-between;margin:7px 0 0;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.job-progress-info strong{color:var(--ink);font-weight:700;font-size:12px}
+.job-current{margin-top:8px;font-size:11.5px;color:#526b88;line-height:1.6;min-height:18px;word-break:break-all}
+.job-stats{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.job-stats .mini{font-size:10.5px;font-weight:600;border-radius:6px;padding:2px 7px;line-height:1.6}
+.mini.g{background:#d1fae5;color:#047857}
+.mini.r{background:#fee2e2;color:#b91c1c}
+.mini.b{background:#e0edff;color:#1d4ed8}
+.mini.gray{background:#eef2f7;color:#64748b}
+.terminal{margin-top:11px;background:#0a1729;border-radius:13px;overflow:hidden;border:1px solid #13294a;box-shadow:inset 0 0 22px rgba(0,0,0,.25)}
+.terminal-bar{display:flex;align-items:center;gap:6px;padding:8px 11px;background:#0d1e36;border-bottom:1px solid #17304f}
+.terminal-bar .dot{width:8px;height:8px;border-radius:50%}
+.terminal-bar .dot.r{background:#f87171}.terminal-bar .dot.y{background:#fbbf24}.terminal-bar .dot.g{background:#34d399}
+.terminal-bar span{margin-left:5px;font-family:var(--mono);font-size:10px;color:#7c9bb8;letter-spacing:.4px}
+.terminal-body{height:208px;overflow-y:auto;padding:9px 11px 11px;font-family:var(--mono);font-size:11px;line-height:1.72;color:#c5d6e8}
+.terminal-body::-webkit-scrollbar-thumb{background:#2c4a6b}
+.log-line{display:flex;gap:7px;align-items:flex-start;word-break:break-all}
+.log-time{color:#557795;flex:none;font-size:10px;padding-top:1px}
+.log-text{white-space:pre-wrap;word-break:break-word}
+.log-info .log-text{color:#c5d6e8}
+.log-success .log-text{color:#5eead4}
+.log-error .log-text{color:#fca5a5}
+.log-warn .log-text{color:#fcd34d}
+.log-section .log-text{color:#7dd3fc;font-weight:600;margin-top:2px}
+.log-muted .log-text{color:#6f8fae}
+.job-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.job-note{font-size:10.5px;color:var(--faint);line-height:1.5}
+.btn-cancel{border:1px solid #fecaca;background:#fff;color:#dc2626;font-size:11.5px;font-weight:600;border-radius:9px;padding:6px 12px;transition:.18s;white-space:nowrap}
+.btn-cancel:hover{background:#fef2f2}
+.btn-cancel:disabled{opacity:.5;cursor:default}
+.footer-note{text-align:center;color:#93a3b8;font-size:11px;letter-spacing:.4px;margin-top:24px}
+.footer-note b{font-weight:600;color:#7b8ea6}
+
+/* ---------- modal + toast ---------- */
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(5,16,32,.56);backdrop-filter:blur(5px);animation:fade .18s ease both}
+.modal-card{width:100%;max-width:430px;background:#fff;border-radius:23px;padding:28px 27px 23px;box-shadow:0 34px 80px -20px rgba(2,12,27,.55);animation:pop .24s cubic-bezier(.2,.8,.2,1) both}
+.modal-ico{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#fff3d6,#fde8b1);color:#d97706;display:flex;align-items:center;justify-content:center;margin-bottom:15px}
+.modal-ico svg{width:24px;height:24px}
+.modal-card h3{margin:0 0 8px;color:var(--ink);font-size:19px;font-weight:700}
+.modal-card p.desc{margin:0 0 15px;color:var(--muted);font-size:13px;line-height:1.75}
+.confirm-box{background:#f7fafd;border:1px solid #e7eef6;border-radius:13px;padding:12px 14px;display:flex;flex-direction:column;gap:7px;margin-bottom:15px}
+.confirm-row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;line-height:1.55}
+.confirm-row span{color:var(--muted);flex:none}
+.confirm-row strong{color:#2c425e;font-weight:600;text-align:right}
+.confirm-row strong.hl{color:var(--blue)}
+.modal-warn{display:flex;gap:7px;align-items:flex-start;font-size:11.5px;color:#92400e;background:#fffbeb;border:1px solid #fde9b5;border-radius:10px;padding:9px 11px;line-height:1.6;margin-bottom:17px}
+.modal-warn svg{width:14px;height:14px;flex:none;margin-top:2px}
+.modal-btns{display:grid;grid-template-columns:1fr 1.2fr;gap:9px}
+.modal-btns .btn{height:43px}
+#toastRoot{position:fixed;right:22px;top:86px;z-index:200;display:flex;flex-direction:column;gap:9px;pointer-events:none}
+.toast{display:flex;align-items:flex-start;gap:9px;min-width:220px;max-width:360px;padding:12px 15px;border-radius:13px;background:#0b1f3a;color:#f0f7ff;font-size:12.5px;line-height:1.6;box-shadow:0 18px 38px -12px rgba(3,15,32,.55);animation:toastIn .28s cubic-bezier(.2,.8,.2,1) both;border:1px solid rgba(255,255,255,.08)}
+.toast.success{background:linear-gradient(120deg,#065f46,#047857)}
+.toast.error{background:linear-gradient(120deg,#991b1b,#b91c1c)}
+.toast.warn{background:linear-gradient(120deg,#92400e,#b45309)}
+.toast svg{width:16px;height:16px;flex:none;margin-top:2px}
+.toast.out{animation:toastOut .22s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shimmer{to{background-position:-200% 0}}
+@keyframes toastIn{from{opacity:0;transform:translateX(18px) scale(.97)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes toastOut{to{opacity:0;transform:translateX(14px) scale(.97)}}
+@media (max-width:1320px){
+  .workspace{grid-template-columns:300px minmax(0,1fr) 336px}
+  .stats-grid{grid-template-columns:repeat(2,minmax(150px,1fr))}
+  .overview{align-items:flex-start;flex-direction:column;gap:16px}
+}
+@media (max-width:1120px){
+  .workspace{grid-template-columns:290px minmax(0,1fr)}
+  .control-zone{grid-column:1/-1;position:static;display:grid;grid-template-columns:1fr 1fr;align-items:start}
+  .missions-panel{position:static;max-height:660px}
+}
+@media (max-width:860px){
+  main{padding:18px 14px 28px}
+  .topbar{padding:13px 16px}
+  .brand-text p{display:none}
+  .service-pill{display:none}
+  .login-shell{grid-template-columns:1fr;min-height:auto}
+  .login-left{padding:38px 28px 10px}
+  .login-left h2{font-size:32px}
+  .login-left p.lead{font-size:13.5px}
+  .login-features{display:none}
+  .login-foot{display:none}
+  .login-right{padding:20px 26px 32px}
+  .workspace{grid-template-columns:1fr}
+  .missions-panel{min-height:auto;max-height:400px}
+  .control-zone{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr);width:100%}
+  .overview h2{font-size:23px}
+  .detail-card{padding:18px 15px}
+  .course-head{flex-wrap:wrap}
+  .course-tags{width:100%;justify-content:flex-start;padding-left:73px}
+  .user-meta{display:none}
+}
+</style>
+</head>
+<body>
+<div class="topbar-wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.2c0 4.6-3.1 8.2-7.5 9.8-4.4-1.6-7.5-5.2-7.5-9.8V6L12 3z" fill="rgba(255,255,255,.14)"/><path d="M8.8 11.7l2.2 2.2 4.2-4.6"/></svg>
+      </div>
+      <div class="brand-text">
+        <h1>安全培训 · 学习控制台</h1>
+        <p>山西省交通运输安全生产教育培训平台</p>
+      </div>
+    </div>
+    <div class="top-right">
+      <span class="service-pill"><i></i>本地服务已连接</span>
+      <div class="user-chip" id="userChip" hidden>
+        <div class="avatar" id="userAvatar">学</div>
+        <div class="user-meta"><strong id="userNameTop">—</strong><span id="userDeptTop">—</span></div>
+        <button class="logout-btn" id="logoutBtn" title="退出登录 / 切换账号" aria-label="退出登录">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+</div>
+
+<main>
+  <!-- ============ LOGIN ============ -->
+  <section id="loginView">
+    <div class="login-shell">
+      <div class="login-left">
+        <span class="login-kicker"><i></i>LOCAL STUDY CONSOLE</span>
+        <h2>把学习进度，<br>装进一个<span>清晰的界面。</span></h2>
+        <p class="lead">登录你的安全培训账号，一屏查看全部任务、课程与课件进度。选好任务与模式，剩下的交给控制台。</p>
+        <ul class="login-features">
+          <li>
+            <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7.5 9h9M7.5 13h5.5"/></svg></div>
+            <div><strong>任务进度一屏总览</strong><span>进行中任务、待学课件、已完成数量与剩余时长，实时统计。</span></div>
+          </li>
+          <li>
+            <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12L13 2z"/></svg></div>
+            <div><strong>三种学习模式</strong><span>直接报满、快速渐进、拟真渐进，按需选择并预估耗时。</span></div>
+          </li>
+          <li>
+            <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 7-8"/><path d="M14 7h7v7"/></svg></div>
+            <div><strong>执行过程实时可见</strong><span>课件级进度、接口回执、服务端回查，全部写入实时日志。</span></div>
+          </li>
+        </ul>
+        <div class="login-foot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+          仅在本机运行 · 监听 127.0.0.1 · 登录态只保存在本机
+        </div>
+      </div>
+      <div class="login-right">
+        <div class="login-card">
+          <h3>账号登录</h3>
+          <p class="sub">使用培训平台的账号密码登录，登录成功后即可查看学习任务。</p>
+          <form id="loginForm" autocomplete="on" novalidate>
+            <div class="field">
+              <label for="loginUser">账号</label>
+              <div class="input-wrap">
+                <svg class="lead-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-3.8 3.8-6 7.5-6s6.7 2.2 7.5 6"/></svg>
+                <input id="loginUser" name="username" type="text" placeholder="请输入账号 / 手机号" autocomplete="username" spellcheck="false">
+              </div>
+            </div>
+            <div class="field">
+              <label for="loginPass">密码</label>
+              <div class="input-wrap">
+                <svg class="lead-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+                <input id="loginPass" name="password" type="password" placeholder="请输入登录密码" autocomplete="current-password">
+                <button type="button" class="pwd-toggle" id="pwdToggle" tabindex="-1">显示</button>
+              </div>
+            </div>
+            <div class="login-error" id="loginError">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.2v.2"/></svg>
+              <span id="loginErrorText"></span>
+            </div>
+            <button type="submit" class="btn-login" id="loginBtn">
+              <span class="spinner"></span>
+              <span id="loginBtnText">登录并进入控制台</span>
+              <svg class="login-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </form>
+          <p class="login-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.2c0 4.6-3.1 8.2-7.5 9.8-4.4-1.6-7.5-5.2-7.5-9.8V6L12 3z"/></svg>
+            <span>登录密码只用于换取平台登录态，不会写入脚本或日志。退出登录会清除本机保存的登录态。</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section id="dashboard" hidden>
+    <div class="overview">
+      <div class="ov-text">
+        <p class="eyebrow">LEARNING OVERVIEW</p>
+        <h2><span id="greeting">你好</span>，<span id="userNameMain">同学</span><span class="wave">👋</span></h2>
+        <p class="sub" id="overviewSub">正在读取你的学习任务…</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-ico blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 2.5v3M16 2.5v3M3.5 9h17"/></svg></div>
+          <div class="stat-info"><span>进行中任务</span><strong id="statActive">—<small>项</small></strong></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-ico amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div>
+          <div class="stat-info"><span>待学习课件</span><strong id="statPending">—<small>个</small></strong></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.3l2.6 2.6 5-5.4"/></svg></div>
+          <div class="stat-info"><span>已完成课件</span><strong id="statDone">—<small>个</small></strong></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-ico violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V9M12 19V4M19 19v-7"/></svg></div>
+          <div class="stat-info"><span>待学时长</span><strong><em id="statRemain">—</em></strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <!-- missions -->
+      <aside class="card missions-panel">
+        <div class="panel-head">
+          <div class="panel-title">
+            <div class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M8 9h8M8 13h5.5"/></svg></div>
+            <h3>培训任务</h3>
+            <small id="missionTotalHint"></small>
+          </div>
+          <div class="seg" id="filterSeg">
+            <button type="button" data-filter="active" class="active">进行中<span class="cnt" id="cntActive"></span></button>
+            <button type="button" data-filter="all">全部任务<span class="cnt" id="cntAll"></span></button>
+          </div>
+        </div>
+        <div class="mission-list" id="missionList"></div>
+      </aside>
+
+      <!-- detail -->
+      <section class="card detail-card" id="detailCard">
+        <div class="empty-state">
+          <div class="big-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15.5H6.5A2.5 2.5 0 004 21V5.5z"/><path d="M4 18.5A2.5 2.5 0 016.5 16H20"/><path d="M8 8h8M8 11.5h5"/></svg></div>
+          <h3>正在准备学习概览</h3>
+          <p>请稍候，正在从培训平台读取你的任务与课件进度。</p>
+        </div>
+      </section>
+
+      <!-- control -->
+      <aside class="control-zone">
+        <div class="card action-card">
+          <div class="ac-head">
+            <div class="ac-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12L13 2z"/></svg></div>
+            <div><h3>学习控制台</h3><p>选好模式，一键补齐所选课程</p></div>
+          </div>
+          <div class="mode-list" id="modeList">
+            <label class="mode-card selected" data-mode="direct">
+              <input type="radio" name="mode" value="direct" checked>
+              <div class="mode-ico direct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12L13 2z"/></svg></div>
+              <div class="mode-text"><div class="mode-title">直接模式 <span class="tag">推荐 · 最快</span></div><div class="mode-desc">一次报满全部课件，几秒完成</div></div>
+              <span class="radio-dot"></span>
+            </label>
+            <label class="mode-card" data-mode="incremental">
+              <input type="radio" name="mode" value="incremental">
+              <div class="mode-ico fast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V9M4 18h16"/><path d="M8 14l3-3 3 2 4-5"/></svg></div>
+              <div class="mode-text"><div class="mode-title">快速渐进</div><div class="mode-desc">按片累计上报，短暂间隔，留下中间记录</div></div>
+              <span class="radio-dot"></span>
+            </label>
+            <label class="mode-card" data-mode="realtime">
+              <input type="radio" name="mode" value="realtime">
+              <div class="mode-ico real"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12.5" r="8"/><path d="M12 8.5v4.2l2.8 1.8M9.5 2.5h5"/></svg></div>
+              <div class="mode-text"><div class="mode-title">拟真渐进</div><div class="mode-desc">每片按真实观看秒数等待，节奏最自然</div></div>
+              <span class="radio-dot"></span>
+            </label>
+          </div>
+          <div class="inc-options" id="incOptions" hidden>
+            <div class="inc-field">
+              <label for="chunkInput">每片时长</label>
+              <div class="ipt-wrap"><input id="chunkInput" type="number" min="5" max="3600" step="5" value="180"><span class="unit">秒</span></div>
+            </div>
+            <div class="inc-field" id="delayField">
+              <label for="delayInput">上报间隔</label>
+              <div class="ipt-wrap"><input id="delayInput" type="number" min="0" max="60" step="0.5" value="1"><span class="unit">秒</span></div>
+            </div>
+          </div>
+          <div class="rt-note" id="rtNote">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>
+            <span>按真实时间等待：每片间隔等于该片时长，总耗时约等于课件剩余时长。</span>
+          </div>
+          <div class="scope-box">
+            <div class="lbl">本次处理范围</div>
+            <div class="val" id="scopeText">请先在左侧选择任务</div>
+          </div>
+          <label class="check-row" for="forceCheck">
+            <input type="checkbox" id="forceCheck">
+            <span class="cr-text">强制重报已完成课件<small>用于补记学时点，会再次调用上报接口（幂等）</small></span>
+          </label>
+          <div class="all-done" id="allDone" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.2 12.3l2.6 2.6 5-5.4"/></svg>
+            <span>所选课程已全部学完，无需再学。如需补记学时点，可勾选上方“强制重报”。</span>
+          </div>
+          <div class="estimate" id="estimateBox">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>
+            <span id="estimateText">等待读取任务数据…</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="startBtn" disabled>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 4.8v14.4a.8.8 0 001.2.7l11.2-7.2a.8.8 0 000-1.4L8.7 4.1a.8.8 0 00-1.2.7z"/></svg>
+              <span id="startBtnText">开始学习</span>
+            </button>
+            <button type="button" class="btn btn-ghost" id="previewBtn" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.7"/></svg>
+              <span>预览计划</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card job-card" id="jobCard" hidden>
+          <div class="job-head">
+            <div class="job-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9l3 3-3 3M12.5 15H17"/></svg>
+              <span id="jobTitleText">运行状态</span><small id="jobIdText"></small>
+            </div>
+            <span class="badge badge-info" id="jobStatusBadge">排队中</span>
+          </div>
+          <div class="bar" id="jobBar"><i id="jobBarFill"></i></div>
+          <div class="job-progress-info"><span id="jobCounter">准备中…</span><strong id="jobPercent">0%</strong></div>
+          <div class="job-current" id="jobCurrent"></div>
+          <div class="job-stats" id="jobStats"></div>
+          <div class="terminal">
+            <div class="terminal-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>实时日志 · live log</span></div>
+            <div class="terminal-body" id="logBody"></div>
+          </div>
+          <div class="job-actions">
+            <span class="job-note" id="jobNote">执行过程实时写入日志</span>
+            <button type="button" class="btn-cancel" id="cancelBtn" hidden>停止任务</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="footer-note"><b>安全培训 · 学习控制台</b> &nbsp;·&nbsp; 本地运行于 127.0.0.1 &nbsp;·&nbsp; 数据来自培训平台实时接口</div>
+  </section>
+</main>
+
+<!-- confirm modal -->
+<div class="modal" id="confirmModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3L12 3z"/><path d="M12 10v4M12 17v.2"/></svg></div>
+    <h3 id="confirmTitle">确认开始学习？</h3>
+    <p class="desc">即将向培训平台提交真实的学习进度记录，提交成功后进度会立即更新。</p>
+    <div class="confirm-box" id="confirmBox"></div>
+    <div class="modal-warn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.2v.2"/></svg>
+      <span>提交后无法在本界面撤销。直接模式会从当前位置一次报到满时长；如需更自然的中间记录，请改用渐进模式。</span>
+    </div>
+    <div class="modal-btns">
+      <button type="button" class="btn btn-ghost" id="confirmCancel">再想想</button>
+      <button type="button" class="btn btn-primary" id="confirmOk">确认提交</button>
+    </div>
+  </div>
+</div>
+<div id="toastRoot"></div>
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var state={
+  user:null,missions:[],details:new Map(),activeDetails:new Map(),filter:'active',selectedId:null,selectedCourses:new Set(),
+  detailLoadingId:null,mode:'direct',force:false,chunk:180,delay:1,
+  job:null,jobTimer:null,jobNotifiedId:null,cancelRequested:false
+};
+var ICON_CAL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 2.5v3M16 2.5v3M3.5 9h17"/></svg>';
+var ICON_HASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5L7.5 20.5M16.5 3.5l-2 17M4 8.5h16M3 15.5h16"/></svg>';
+var ICON_CLOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+var ICON_BOOK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15.5H6.5A2.5 2.5 0 004 21V5.5z"/><path d="M4 18.5A2.5 2.5 0 016.5 16H20"/></svg>';
+var ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a.7.7 0 001.1.6l10.4-6.8a.7.7 0 000-1.2L9.1 4.6A.7.7 0 008 5.2z"/></svg>';
+var ICON_DOC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>';
+var ICON_CHECK_CIRCLE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.2 12.3l2.6 2.6 5-5.4"/></svg>';
+var ICON_INFO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.2"/></svg>';
+var ICON_WARN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3L12 3z"/><path d="M12 10v4M12 17v.2"/></svg>';
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function pretty(s){return String(s==null?'':s).replace(/&\s*#40;/g,'(').replace(/&\s*#41;/g,')').replace(/&amp;/g,'&');}
+function pad(n){return n<10?'0'+n:''+n;}
+function clamp(v,lo,hi){v=Number(v);if(!isFinite(v))return lo;return Math.max(lo,Math.min(hi,v));}
+function fmtClock(sec){sec=Math.max(0,Math.round(Number(sec)||0));var h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;return h>0?(h+':'+pad(m)+':'+pad(s)):(m+':'+pad(s));}
+function fmtDuration(sec){
+  sec=Math.max(0,Math.round(Number(sec)||0));
+  if(sec<=0)return '0 分钟';
+  if(sec<60)return Math.ceil(sec)+' 秒';
+  if(sec<3600)return Math.ceil(sec/60)+' 分钟';
+  var h=Math.floor(sec/3600),m=Math.round((sec%3600)/60);if(m===60){h++;m=0;}
+  return h+' 小时'+(m?' '+m+' 分钟':'');
+}
+function shortDeadline(s){if(!s)return '长期有效';s=String(s);return s.length>=16?s.slice(5,16):s;}
+function toast(msg,type){
+  type=type||'info';var root=$('#toastRoot');var el=document.createElement('div');el.className='toast '+type;
+  var ico=type==='success'?ICON_CHECK_CIRCLE:(type==='error'||type==='warn'?ICON_WARN:ICON_INFO);
+  el.innerHTML=ico+'<span>'+esc(msg)+'</span>';root.appendChild(el);
+  setTimeout(function(){el.classList.add('out');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},240);},type==='error'?5200:3600);
+}
+function api(path,opts){
+  opts=opts||{};
+  return fetch(path,{method:opts.method||'GET',headers:{'Content-Type':'application/json'},body:opts.body,cache:'no-store'}).then(function(res){
+    return res.json().catch(function(){throw new Error('服务响应异常（HTTP '+res.status+'）');}).then(function(data){
+      if(!res.ok||data.ok===false){var e=new Error(data.message||('请求失败（HTTP '+res.status+'）'));e.status=res.status;throw e;}
+      return data;
+    });
+  });
+}
+function jobRunning(){return !!(state.job&&(state.job.status==='running'||state.job.status==='queued'));}
+
+/* ---------------- login / session ---------------- */
+function setLoginError(msg){var box=$('#loginError');if(msg){$('#loginErrorText').textContent=msg;box.classList.add('show');}else{box.classList.remove('show');}}
+function showLogin(){clearTimeout(state.jobTimer);$('#dashboard').hidden=true;$('#loginView').hidden=false;$('#userChip').hidden=true;setTimeout(function(){$('#loginUser').focus();},120);}
+function showDashboard(){$('#loginView').hidden=true;$('#dashboard').hidden=false;$('#userChip').hidden=false;}
+function renderUser(){
+  var u=state.user;if(!u)return;
+  var ch=(u.name||'学').slice(0,1);
+  $('#userAvatar').textContent=ch;$('#userNameTop').textContent=u.name||'—';$('#userDeptTop').textContent=u.dept||u.company||'—';
+  $('#userNameMain').textContent=u.name||'同学';
+  var h=new Date().getHours();$('#greeting').textContent=h<6?'夜深了':h<9?'早上好':h<12?'上午好':h<14?'中午好':h<18?'下午好':'晚上好';
+}
+async function doLogin(ev){
+  ev.preventDefault();
+  var u=$('#loginUser').value.trim(),p=$('#loginPass').value;
+  if(!u){setLoginError('请输入账号');$('#loginUser').focus();return;}
+  if(!p){setLoginError('请输入密码');$('#loginPass').focus();return;}
+  setLoginError('');var btn=$('#loginBtn');btn.disabled=true;btn.classList.add('loading');$('#loginBtnText').textContent='正在登录…';
+  try{
+    var res=await api('/api/login',{method:'POST',body:JSON.stringify({username:u,password:p})});
+    state.user=res.user;$('#loginPass').value='';toast('欢迎回来，'+(res.user.name||u),'success');
+    showDashboard();renderUser();await loadDashboard(false);await restoreJob();updateControl();
+  }catch(err){setLoginError(err.message);toast(err.message,'error');}
+  finally{btn.disabled=false;btn.classList.remove('loading');$('#loginBtnText').textContent='登录并进入控制台';}
+}
+async function doLogout(){
+  if(jobRunning()){toast('任务正在运行，请先停止或等待完成后再切换账号。','warn');return;}
+  try{await api('/api/logout',{method:'POST',body:'{}'});}catch(e){toast(e.message,'error');return;}
+  clearTimeout(state.jobTimer);state.user=null;state.missions=[];state.details=new Map();state.activeDetails=new Map();state.selectedId=null;state.selectedCourses=new Set();state.job=null;state.jobNotifiedId=null;state.cancelRequested=false;
+  $('#jobCard').hidden=true;$('#logBody').innerHTML='';$('#forceCheck').checked=false;state.force=false;
+  showLogin();toast('已退出登录','info');
+}
+
+/* ---------------- data ---------------- */
+async function fetchDetail(id,silent){
+  try{var res=await api('/api/mission_detail?id='+encodeURIComponent(id));state.details.set(id,res.detail);return res.detail;}
+  catch(e){if(!silent)toast('读取任务详情失败：'+e.message,'error');return null;}
+}
+function validCourseIds(detail){var s=new Set();if(detail&&detail.courses){detail.courses.forEach(function(c){if(c.typeCode==='COURSE'&&c.wares&&c.wares.length)s.add(c.id);});}return s;}
+function setDefaultSelection(detail){state.selectedCourses=validCourseIds(detail);}
+async function loadDashboard(preserve){
+  var prevSelected=state.selectedId,prevCourses=preserve?new Set(state.selectedCourses):null;
+  var data=await api('/api/missions');state.missions=data.missions;state.details=new Map();state.activeDetails=new Map();
+  var active=state.missions.filter(function(m){return m.status==='进行中';});
+  await Promise.all(active.map(async function(m){var d=await fetchDetail(m.id,true);if(d)state.activeDetails.set(m.id,d);}));
+  if(!preserve||!prevSelected||!state.missions.some(function(m){return m.id===prevSelected;})){
+    var chosen=active.find(function(m){var d=state.details.get(m.id);return d&&d.summary.pendingWares>0;})||active[0]||state.missions[0];
+    state.selectedId=chosen?chosen.id:null;prevCourses=null;
+  }
+  renderUser();renderStats();renderMissions();
+  if(!state.selectedId){state.selectedCourses=new Set();renderDetail();updateControl();return;}
+  var detail=state.details.get(state.selectedId);
+  if(!detail){state.detailLoadingId=state.selectedId;renderDetail();try{detail=await fetchDetail(state.selectedId,true);}finally{state.detailLoadingId=null;}}
+  if(!detail){state.selectedCourses=new Set();renderDetail();updateControl();return;}
+  var valid=validCourseIds(detail);
+  if(prevCourses){var kept=new Set();prevCourses.forEach(function(id){if(valid.has(id))kept.add(id);});state.selectedCourses=kept;}
+  else state.selectedCourses=valid;
+  renderDetail();updateControl();
+}
+async function selectMission(id){
+  if(id===state.selectedId&&state.details.has(id)&&!state.detailLoadingId)return;
+  state.selectedId=id;state.detailLoadingId=id;renderMissions();renderDetail();updateControl();
+  var d=state.details.get(id);
+  if(!d){d=await fetchDetail(id);if(state.selectedId!==id)return;}
+  state.detailLoadingId=null;
+  if(d&&d.id===id)setDefaultSelection(d);
+  renderDetail();renderMissions();updateControl();
+}
+function renderStats(){
+  var active=state.missions.filter(function(m){return m.status==='进行中';});
+  var pending=0,done=0,remain=0,loaded=0;
+  active.forEach(function(m){var d=state.activeDetails.get(m.id)||state.details.get(m.id);if(d){loaded++;pending+=d.summary.pendingWares;done+=d.summary.doneWares;remain+=d.summary.remainingSeconds;}});
+  $('#statActive').innerHTML=active.length+'<small>项</small>';
+  $('#statPending').innerHTML=(loaded?pending:'—')+'<small>个</small>';
+  $('#statDone').innerHTML=(loaded?done:'—')+'<small>个</small>';
+  $('#statRemain').textContent=loaded?fmtDuration(remain):'—';
+  var sub='';
+  if(!active.length)sub='当前没有进行中的培训任务，可切换到“全部任务”查看历史记录。';
+  else if(pending>0)sub='你有 '+pending+' 个课件待学习，待学时长约 '+fmtDuration(remain)+'。';
+  else if(done>0)sub='当前进行中的任务已全部学完，共完成 '+done+' 个课件。';
+  else sub='正在读取进行中任务的学习进度…';
+  $('#overviewSub').textContent=sub;
+}
+
+/* ---------------- render missions ---------------- */
+function renderMissions(){
+  var active=state.missions.filter(function(m){return m.status==='进行中';});
+  $('#cntActive').textContent=' '+active.length;$('#cntAll').textContent=' '+state.missions.length;$('#missionTotalHint').textContent='共 '+state.missions.length+' 项';
+  var btns=document.querySelectorAll('#filterSeg button');for(var i=0;i<btns.length;i++){btns[i].classList.toggle('active',btns[i].getAttribute('data-filter')===state.filter);}
+  var list=state.filter==='active'?active:state.missions;var box=$('#missionList');
+  if(!list.length){box.innerHTML='<div class="m-empty">'+(state.filter==='active'?'当前没有进行中的任务。<br>切换到“全部任务”查看历史记录。':'暂无培训任务')+'</div>';return;}
+  var html='';
+  list.forEach(function(m){
+    var d=state.details.get(m.id);var prog='';
+    if(d&&d.summary&&d.summary.totalWares>0){var s=d.summary;prog='<span class="m-prog '+(s.pendingWares===0?'ok':'')+'">'+(s.pendingWares===0?'已全部完成':s.doneWares+'/'+s.totalWares+' 已完成')+'</span>';}
+    var badges='<span class="badge '+(m.status==='进行中'?'badge-running':'badge-ended')+'">'+esc(m.status||'未知')+'</span>';
+    if(m.complete==='完成')badges+='<span class="badge badge-done">已完成</span>';
+    else if(m.complete==='未完成')badges+='<span class="badge badge-pending">未完成</span>';
+    else if(m.status==='进行中')badges+='<span class="badge badge-info">待完成</span>';
+    html+='<button type="button" class="mission-item '+(m.id===state.selectedId?'selected':'')+'" data-id="'+esc(m.id)+'">'+
+      '<div class="m-top">'+badges+'<span class="m-hours">'+esc(m.hours)+' 学时</span></div>'+
+      '<h4 class="m-title">'+esc(pretty(m.name))+'</h4>'+
+      '<div class="m-meta">'+ICON_CAL+'<span>截止 '+esc(shortDeadline(m.end))+'</span>'+prog+'</div></button>';
+  });
+  box.innerHTML=html;
+}
+
+/* ---------------- render detail ---------------- */
+function skeletonHtml(){
+  var s='<div class="detail-loading"><div class="sk" style="height:14px;width:120px;margin-bottom:14px"></div><div class="sk" style="height:28px;width:72%;margin-bottom:18px"></div><div class="sk" style="height:64px;width:100%;margin-bottom:22px"></div>';
+  for(var i=0;i<3;i++)s+='<div class="sk" style="height:58px;width:100%;margin-bottom:11px"></div>';
+  return s+'</div>';
+}
+function emptyHtml(icon,title,text,retry){
+  return '<div class="empty-state"><div class="big-ico">'+icon+'</div><h3>'+esc(title)+'</h3><p>'+esc(text)+'</p>'+(retry?'<button type="button" class="retry" id="retryDetail">重新加载</button>':'')+'</div>';
+}
+function renderDetail(){
+  var box=$('#detailCard');
+  if(state.detailLoadingId){box.innerHTML=skeletonHtml();return;}
+  if(!state.selectedId){box.innerHTML=emptyHtml(ICON_BOOK,'还没有可展示的任务','请先从左侧选择一项培训任务。',false);return;}
+  var d=state.details.get(state.selectedId);var m=state.missions.find(function(x){return x.id===state.selectedId;});
+  if(!d||!m){box.innerHTML=emptyHtml(ICON_BOOK,'任务详情没有加载成功','可能是登录态已过期或网络暂时不可用。请重新加载，或退出后重新登录。',true);return;}
+  var s=d.summary;var pct=Number(s.percent)||0;
+  var ringStyle='--p:'+pct;
+  var html='<div class="detail-head"><div class="dh-main">'+
+    '<div class="detail-badges"><span class="badge '+(m.status==='进行中'?'badge-running':'badge-ended')+'">'+esc(m.status)+'</span>'+
+    (m.complete==='完成'?'<span class="badge badge-done">任务已完成</span>':(m.complete==='未完成'?'<span class="badge badge-pending">任务未完成</span>':''))+
+    '<span class="badge badge-purple">'+esc(m.typeName||'培训任务')+'</span></div>'+
+    '<h2>'+esc(pretty(m.name))+'</h2></div>'+
+    '<div class="ring" style="'+ringStyle+'"><div class="ring-inner"><strong>'+Math.round(pct)+'%</strong><span>课件进度</span></div></div></div>';
+  html+='<div class="meta-row">'+
+    '<span class="meta-chip mono" title="任务 ID">'+ICON_HASH+esc(m.id)+'</span>'+
+    '<span class="meta-chip">'+ICON_BOOK+'<span>'+esc(m.typeName||'培训任务')+'</span></span>'+
+    '<span class="meta-chip">'+ICON_CLOCK+'<span>共 '+esc(m.hours)+' 学时</span></span>'+
+    '<span class="meta-chip">'+ICON_CAL+'<span>截止 '+esc(shortDeadline(m.end))+'</span></span></div>';
+  html+='<div class="overall"><div class="overall-top"><span>课件完成进度</span><span class="num"><strong>'+s.doneWares+'</strong> / '+s.totalWares+' 个已完成'+(s.pendingWares>0?' · 待学 '+fmtDuration(s.remainingSeconds):'')+'</span></div><div class="bar '+(s.pendingWares===0&&s.totalWares>0?'green':'')+'"><i style="width:'+pct+'%"></i></div></div>';
+  html+='<div class="section-row"><h4>课程与课件</h4><span class="count">'+d.courses.length+' 门课程</span><span class="count">'+s.totalWares+' 个课件</span></div><div class="course-list" id="courseList">';
+  d.courses.forEach(function(c,idx){
+    var wares=c.wares||[];var doneWares=wares.filter(function(w){return w.done;}).length;var allDone=wares.length>0&&doneWares===wares.length;
+    var supported=c.typeCode==='COURSE'&&!c.error&&wares.length>0;var checked=supported&&state.selectedCourses.has(c.id);
+    var statusBadge='';
+    if(c.typeCode!=='COURSE')statusBadge='<span class="badge badge-muted">暂不支持</span>';
+    else if(c.error)statusBadge='<span class="badge badge-danger">读取失败</span>';
+    else if(!wares.length)statusBadge='<span class="badge badge-muted">暂无课件</span>';
+    else if(allDone)statusBadge='<span class="badge badge-done">已完成</span>';
+    else if(doneWares>0)statusBadge='<span class="badge badge-info">学习中</span>';
+    else statusBadge='<span class="badge badge-pending">待学习</span>';
+    html+='<div class="course-card '+(allDone&&supported?'is-done ':'')+(checked?'':'unselected')+'">'+
+      '<div class="course-head"><input type="checkbox" class="cbo course-check" data-course="'+esc(c.id)+'" '+(supported?'':'disabled')+' '+(checked?'checked':'')+' aria-label="选择课程">'+
+      '<div class="course-no">'+pad(idx+1)+'</div><h4 class="course-name">'+esc(pretty(c.name))+'</h4>'+
+      '<div class="course-tags"><span class="badge badge-muted">'+esc(c.typeName||c.typeCode||'课程')+'</span>'+statusBadge+'</div></div>';
+    if(c.typeCode!=='COURSE')html+='<div class="course-note">该课程类型为 '+esc(c.typeCode||'未知')+'，当前脚本只处理线上课程（COURSE）。</div>';
+    else if(c.error)html+='<div class="course-note err">读取课件失败：'+esc(c.error)+'</div>';
+    else if(!wares.length)html+='<div class="course-note">这门课程暂时没有返回课件数据。</div>';
+    else{
+      html+='<div class="course-body">';
+      wares.forEach(function(w){
+        var p=w.seconds>0?Math.round(w.studied/w.seconds*100):(w.done?100:0);p=Math.max(0,Math.min(100,p));
+        var isVideo=(w.type==='1')||(String(w.suffix).toLowerCase()==='mp4');
+        var badge=w.done?'<span class="badge badge-done">已完成</span>':(w.studied>0?'<span class="badge badge-info">学习中</span>':'<span class="badge badge-pending">待学习</span>');
+        html+='<div class="ware"><div class="ware-ico '+(isVideo?'':'pdf')+'">'+(isVideo?ICON_PLAY:ICON_DOC)+'</div>'+
+          '<div class="ware-main"><div class="ware-name" title="'+esc(pretty(w.name))+'">'+esc(pretty(w.name))+'</div>'+
+          '<div class="ware-progress"><div class="bar '+(w.done?'green':(p>0?'amber':''))+'"><i style="width:'+p+'%"></i></div>'+
+          '<span class="time"><b>'+fmtClock(w.studied)+'</b> / '+fmtClock(w.seconds)+'</span></div></div>'+
+          '<div class="ware-right">'+badge+'<span class="ware-pct '+(w.done?'ok':'')+'">'+p+'%</span>'+(w.randomPop>0?'<span class="badge badge-danger" title="该课件配置了随机弹题">含随机弹题</span>':'')+'</div></div>';
+      });
+      html+='</div>';
+    }
+    html+='</div>';
+  });
+  html+='</div>';
+  box.innerHTML=html;
+}
+
+/* ---------------- control panel ---------------- */
+function updateModeUI(){
+  var cards=document.querySelectorAll('#modeList .mode-card');
+  for(var i=0;i<cards.length;i++){var on=cards[i].getAttribute('data-mode')===state.mode;cards[i].classList.toggle('selected',on);var r=cards[i].querySelector('input');if(r)r.checked=on;}
+  var inc=state.mode!=='direct';
+  $('#incOptions').hidden=!inc;$('#rtNote').classList.toggle('show',state.mode==='realtime');$('#delayField').style.display=state.mode==='realtime'?'none':'';
+}
+function selectedPending(detail){
+  var pending=[],done=0,total=0,selectedCourses=0,totalCourses=0;
+  if(detail){detail.courses.forEach(function(c){
+    if(c.typeCode==='COURSE'&&c.wares&&c.wares.length){
+      totalCourses++;
+      if(state.selectedCourses.has(c.id)){selectedCourses++;c.wares.forEach(function(w){total++;if(w.done)done++;else pending.push({course:c,ware:w});});}
+    }
+  });}
+  return {pending:pending,done:done,total:total,selectedCourses:selectedCourses,totalCourses:totalCourses};
+}
+function estimateInfo(detail,scope){
+  var mode=state.mode,chunk=clamp(state.chunk,5,3600),delay=clamp(state.delay,0,60);
+  var process=state.force?scope.total:scope.pending.length;
+  if(!detail||process<=0)return {process:0,text:'所选课件均已完成，当前没有需要提交的内容。'};
+  if(mode==='direct')return {process:process,text:'将处理 '+process+' 个课件 · 约 '+(process*2)+' 次接口请求 · 通常几秒内完成'};
+  var steps=0,items=0,waitMs=0;
+  detail.courses.forEach(function(c){
+    if(c.typeCode!=='COURSE'||!state.selectedCourses.has(c.id)||!c.wares)return;
+    c.wares.forEach(function(w){
+      if(w.done&&!state.force)return;
+      items++;
+      if(w.done||w.seconds<=0||w.seconds<=w.studied){steps+=1;return;}
+      var remain=w.seconds-w.studied;var n=Math.ceil(remain/chunk);steps+=n;
+      if(mode==='incremental')waitMs+=Math.max(0,n-1)*delay*1000;
+      else waitMs+=Math.max(0,n-1)*chunk*1000;
+    });
+  });
+  if(mode==='incremental'){
+    var sec=Math.round(waitMs/1000);
+    return {process:process,text:'将处理 '+process+' 个课件 · 分 '+steps+' 片上报 · 间隔等待约 '+(sec>0?fmtDuration(sec):'不到 1 秒')};
+  }
+  var ws=Math.round(waitMs/1000);
+  return {process:process,text:'将处理 '+process+' 个课件 · 分 '+steps+' 片上报 · 拟真节奏约需 '+(ws>0?fmtDuration(ws):'不到 1 秒')};
+}
+function updateControl(){
+  var d=state.selectedId?state.details.get(state.selectedId):null;
+  var running=jobRunning();
+  var scope=selectedPending(d);
+  var pending=scope.pending.length,done=scope.done,total=scope.total;
+  var scopeEl=$('#scopeText');
+  if(!d){scopeEl.textContent='请先在左侧选择任务';}
+  else{
+    var main=(pending>0)?('<strong>'+pending+'</strong> 个待学课件'):(total>0?'<span class="ok">所选 '+scope.selectedCourses+' 门课程已全部学完</span>':'未勾选任何可处理的课程');
+    var extra=' · 已选 '+scope.selectedCourses+'/'+scope.totalCourses+' 门课程';
+    if(state.force&&done>0){
+      if(pending>0)extra+=' · <span class="force">含强制重报 '+done+' 个</span>';
+      else extra+=' · <span class="force">将强制重报 '+done+' 个已完成课件</span>';
+    }
+    scopeEl.innerHTML=main+extra;
+  }
+  var process=state.force?total:pending;
+  $('#allDone').hidden=!(d&&pending===0&&total>0);
+  $('#forceCheck').checked=state.force;
+  var est=estimateInfo(d,scope);
+  $('#estimateText').textContent=est.text;
+  var startBtn=$('#startBtn'),previewBtn=$('#previewBtn');
+  var dis=process<=0||running;
+  startBtn.disabled=dis;previewBtn.disabled=dis;
+  $('#startBtnText').textContent=running?'任务运行中…':(process<=0&&total>0&&pending===0?'已全部学完':'开始学习');
+  if(!d){$('#estimateText').textContent='等待读取任务数据…';}
+}
+function openConfirm(){
+  if(startBtnDisabled())return;
+  var d=state.details.get(state.selectedId);if(!d)return;
+  var m=state.missions.find(function(x){return x.id===state.selectedId;});
+  var sc=selectedPending(d);var est=estimateInfo(d,sc);
+  var modeText=state.mode==='direct'?'直接模式（一次报满，最快）':(state.mode==='incremental'?('快速渐进（每 '+clamp(state.chunk,5,3600)+' 秒一片，间隔 '+clamp(state.delay,0,60)+' 秒）'):('拟真渐进（每 '+clamp(state.chunk,5,3600)+' 秒一片，按真实秒数等待）'));
+  var forceDone=state.force?sc.done:0;
+  var range=sc.selectedCourses+' 门课程 · '+sc.pending.length+' 个待学'+(forceDone>0?' + '+forceDone+' 个强制重报':'');
+  $('#confirmBox').innerHTML='<div class="confirm-row"><span>培训任务</span><strong>'+esc(pretty(m?m.name:''))+'</strong></div>'+
+    '<div class="confirm-row"><span>处理范围</span><strong class="hl">'+esc(range)+'</strong></div>'+
+    '<div class="confirm-row"><span>学习模式</span><strong>'+esc(modeText)+'</strong></div>'+
+    '<div class="confirm-row"><span>预计执行</span><strong>'+esc(est.text)+'</strong></div>';
+  $('#confirmModal').hidden=false;setTimeout(function(){$('#confirmOk').focus();},60);
+}
+function startBtnDisabled(){return $('#startBtn').disabled;}
+
+/* ---------------- job ---------------- */
+async function doRun(dryRun){
+  if(jobRunning()){toast('已有任务正在运行，请等待完成或先停止它。','warn');return;}
+  if(!state.selectedId||!state.details.has(state.selectedId)){toast('请先选择任务','warn');return;}
+  var payload={mission_ids:[state.selectedId],course_ids:Array.from(state.selectedCourses),mode:state.mode,chunk:clamp(state.chunk,5,3600),delay:clamp(state.delay,0,60),force:state.force,dry_run:!!dryRun};
+  try{
+    var res=await api('/api/study',{method:'POST',body:JSON.stringify(payload)});
+    state.job=res.job;state.jobNotifiedId=null;state.cancelRequested=false;renderJob();updateControl();startPolling();
+    toast(dryRun?'已开始生成预览计划':'学习任务已启动','success');
+    $('#jobCard').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }catch(e){
+    toast(e.message,'error');
+    if(e.status===409){try{var rr=await api('/api/job');state.job=rr.job;renderJob();startPolling();updateControl();}catch(_e){}}
+  }
+}
+function startPolling(){clearTimeout(state.jobTimer);state.jobTimer=setTimeout(pollJob,160);}
+async function pollJob(){
+  if(!state.job)return;var id=state.job.id;
+  try{
+    var res=await api('/api/job?id='+encodeURIComponent(id));
+    if(!state.job||state.job.id!==id)return;
+    var prev=state.job;state.job=res.job;renderJob();
+    if(res.job.status==='running'||res.job.status==='queued'){state.jobTimer=setTimeout(pollJob,420);}
+    else{onJobFinished(res.job);}
+  }catch(e){if(state.job&&state.job.id===id){state.jobTimer=setTimeout(pollJob,1500);}}
+}
+function logHtml(logs){
+  if(!logs||!logs.length)return '<div class="log-line log-muted"><span class="log-text">等待日志输出…</span></div>';
+  return logs.map(function(l){return '<div class="log-line log-'+esc(l.level||'info')+'"><span class="log-time">'+esc(l.t||'')+'</span><span class="log-text">'+esc(pretty(l.text||''))+'</span></div>';}).join('');
+}
+function renderJob(){
+  var card=$('#jobCard');if(!state.job){card.hidden=true;return;}card.hidden=false;
+  var j=state.job,st=j.status,p=j.progress||{percent:0,processed:0,total:0},s=j.stats||{};
+  var labels={queued:['排队中','badge-info'],running:[j.kind==='preview'?'预览生成中':'学习中','badge-running'],done:[j.kind==='preview'?'预览完成':'任务完成','badge-done'],failed:['执行失败','badge-danger'],cancelled:['已停止','badge-pending']};
+  var lab=labels[st]||[st,'badge-muted'];
+  $('#jobTitleText').textContent=j.kind==='preview'?'计划预览':'学习任务';$('#jobIdText').textContent='#'+j.id;
+  var badge=$('#jobStatusBadge');badge.className='badge '+lab[1];badge.textContent=lab[0];
+  var pct=Number(p.percent)||0;var fill=$('#jobBarFill');fill.style.width=Math.max(0,Math.min(100,pct))+'%';
+  var bar=$('#jobBar');bar.className='bar '+(st==='done'?(s.failed>0?'amber':'green'):(st==='cancelled'||st==='failed'?'amber':''));
+  $('#jobPercent').textContent=(pct>=100?'100':(Math.round(pct*10)/10))+'%';
+  if(p.total>0)$('#jobCounter').textContent='已处理 '+p.processed+' / '+p.total+' 个课件';else $('#jobCounter').textContent=st==='queued'?'正在启动…':'读取课件计划中…';
+  var cur='';
+  if(st==='running'&&j.current)cur='正在处理 '+j.current.index+' / '+j.current.total+' · '+j.current.course_name+' / '+j.current.ware_name;
+  else if(st==='queued')cur='等待后台线程启动…';
+  else if(st==='done')cur=j.message||(j.kind==='preview'?'预览计划已生成，没有写入服务器。':'任务已完成，学习进度已更新。');
+  else if(st==='cancelled')cur=j.message||'任务已手动停止。';
+  else if(st==='failed')cur=j.message||'任务执行失败，请查看日志。';
+  $('#jobCurrent').textContent=cur;
+  var mini='';
+  if(j.kind==='preview')mini+='<span class="mini b">计划 '+((s.planned!=null)?s.planned:0)+' 个</span>';
+  mini+='<span class="mini g">成功 '+((s.completed_now!=null)?s.completed_now:0)+'</span><span class="mini r">失败 '+((s.failed!=null)?s.failed:0)+'</span><span class="mini gray">跳过 '+((s.done_already!=null)?s.done_already:0)+'</span>';
+  $('#jobStats').innerHTML=mini;
+  var logBody=$('#logBody');logBody.innerHTML=logHtml(j.logs);logBody.scrollTop=logBody.scrollHeight;
+  var cancel=$('#cancelBtn');var active=st==='running'||st==='queued';cancel.hidden=!active;cancel.disabled=!!state.cancelRequested;
+  cancel.textContent=state.cancelRequested?'正在停止…':'停止任务';
+  $('#jobNote').textContent=active?'停止后已成功提交的进度不会回滚':'执行过程实时写入日志';
+}
+async function onJobFinished(job){
+  if(state.jobNotifiedId===job.id)return;state.jobNotifiedId=job.id;state.cancelRequested=false;
+  if(job.kind==='preview'){
+    if(job.status==='done')toast('预览完成：共 '+((job.stats&&job.stats.planned)||0)+' 个课件，未写入服务器','info');
+    else if(job.status==='failed')toast(job.message||'预览失败，请查看日志','error');
+    updateControl();return;
+  }
+  if(job.status==='done'){
+    if(job.stats&&job.stats.failed>0)toast('任务结束：成功 '+job.stats.completed_now+' 个，但有 '+job.stats.failed+' 个失败，请查看日志','warn');
+    else toast('学习完成：本次成功 '+((job.stats&&job.stats.completed_now)||0)+' 个，跳过 '+((job.stats&&job.stats.done_already)||0)+' 个','success');
+    try{await loadDashboard(true);}catch(e){toast('刷新进度失败：'+e.message,'error');}
+  }else if(job.status==='cancelled'){
+    toast('任务已停止，已提交的进度保持不变','warn');
+    try{await loadDashboard(true);}catch(e){}
+  }else{toast(job.message||'任务失败，请查看日志','error');}
+  updateControl();
+}
+async function cancelJob(){
+  if(!state.job||!jobRunning())return;
+  state.cancelRequested=true;renderJob();
+  try{await api('/api/job/cancel',{method:'POST',body:JSON.stringify({id:state.job.id})});}catch(e){state.cancelRequested=false;renderJob();toast(e.message,'error');}
+}
+async function restoreJob(){
+  try{
+    var res=await api('/api/job');
+    if(res.job&&(res.job.status==='running'||res.job.status==='queued')){state.job=res.job;state.cancelRequested=false;renderJob();startPolling();}
+  }catch(e){/* 没有历史任务忽略 */}
+}
+
+/* ---------------- events ---------------- */
+function bindEvents(){
+  $('#loginForm').addEventListener('submit',doLogin);
+  $('#pwdToggle').addEventListener('click',function(){var p=$('#loginPass');var show=p.type==='password';p.type=show?'text':'password';this.textContent=show?'隐藏':'显示';});
+  $('#logoutBtn').addEventListener('click',doLogout);
+  $('#filterSeg').addEventListener('click',function(ev){var b=ev.target.closest('button[data-filter]');if(!b)return;var f=b.getAttribute('data-filter');if(f===state.filter)return;state.filter=f;renderMissions();var visible=state.missions.filter(function(m){return f==='all'||m.status==='进行中';});if(visible.length&&!visible.some(function(m){return m.id===state.selectedId;}))selectMission(visible[0].id);});
+  $('#missionList').addEventListener('click',function(ev){var item=ev.target.closest('.mission-item');if(item)selectMission(item.getAttribute('data-id'));});
+  $('#detailCard').addEventListener('click',function(ev){if(ev.target.closest('#retryDetail'))selectMission(state.selectedId);});
+  $('#detailCard').addEventListener('change',function(ev){
+    var cb=ev.target.closest('.course-check');if(!cb||cb.disabled)return;var cid=cb.getAttribute('data-course');
+    if(cb.checked)state.selectedCourses.add(cid);else state.selectedCourses.delete(cid);
+    var card=cb.closest('.course-card');if(card)card.classList.toggle('unselected',!cb.checked);
+    updateControl();
+  });
+  var modeCards=document.querySelectorAll('#modeList .mode-card');
+  for(var i=0;i<modeCards.length;i++){
+    (function(card){var radio=card.querySelector('input');radio.addEventListener('change',function(){if(!radio.checked)return;state.mode=radio.value;updateModeUI();updateControl();});})(modeCards[i]);
+  }
+  $('#chunkInput').addEventListener('input',function(){state.chunk=clamp(parseInt(this.value,10)||180,5,3600);updateControl();});
+  $('#chunkInput').addEventListener('blur',function(){this.value=clamp(parseInt(this.value,10)||180,5,3600);});
+  $('#delayInput').addEventListener('input',function(){state.delay=clamp(parseFloat(this.value),0,60);if(!isFinite(state.delay))state.delay=1;updateControl();});
+  $('#delayInput').addEventListener('blur',function(){state.delay=clamp(parseFloat(this.value),0,60);if(!isFinite(state.delay))state.delay=1;this.value=state.delay;});
+  $('#forceCheck').addEventListener('change',function(){state.force=this.checked;updateControl();});
+  $('#startBtn').addEventListener('click',openConfirm);
+  $('#previewBtn').addEventListener('click',function(){if(!this.disabled)doRun(true);});
+  $('#cancelBtn').addEventListener('click',cancelJob);
+  $('#confirmCancel').addEventListener('click',function(){$('#confirmModal').hidden=true;});
+  $('#confirmModal').addEventListener('click',function(ev){if(ev.target===this)this.hidden=true;});
+  $('#confirmOk').addEventListener('click',function(){$('#confirmModal').hidden=true;doRun(false);});
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape')$('#confirmModal').hidden=true;});
+}
+
+async function init(){
+  bindEvents();updateModeUI();
+  try{
+    var s=await api('/api/session');
+    if(s.logged_in){state.user=s.user;showDashboard();renderUser();await loadDashboard(false);await restoreJob();updateControl();}
+    else{showLogin();}
+  }catch(e){showLogin();setLoginError('读取登录状态失败：'+e.message);}
+}
+document.addEventListener('DOMContentLoaded',init);
+})();
+</script>
+</body>
+</html>

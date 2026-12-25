@@ -1,0 +1,24 @@
+# ---- secrets / runtime data (never commit) ----
+.token
+.token.*
+.reqable_mcp.json
+*.har
+*.log
+logs/
+dist/.token*
+dist/logs/
+records/
+probe/
+# ---- python / build ----
+__pycache__/
+*.py[cod]
+*.spec
+build/
+.venv/
+venv/
+# ---- editors / os ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+# note: dist/SxjStudyConsole.exe and docs/downloads/SxjStudyConsole.exe are intentional release binaries
